@@ -1,105 +1,1535 @@
-<!doctype html>
-<html lang="en" translate="no">
-  <head>
-    <script type="module" crossorigin src="/assets/polyfills-DZjhNH1d.js"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>JAWAD-MD | WhatsApp Automation Bot</title>
+  <meta name="description" content="JAWAD-MD captures every WhatsApp lead automatically and follows up instantly, boosting conversion. The best WhatsApp bot and WhatsApp MD bot for automation.">
 
-    <meta charset="UTF-8" />
-    <meta name="google" content="notranslate" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/pwa/icon-192.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
-    <title>Exo Booster · Likes, views and followers in minutes</title>
-    <meta name="description" content="Likes, views and followers for TikTok, Facebook, Instagram, WhatsApp, Telegram and YouTube. Paste your link, pay with mobile money, bank transfer or card." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.exobooster.site/" />
-    <meta property="og:title" content="Exo Booster" />
-    <meta property="og:description" content="Likes, views and followers, delivered in minutes." />
-    <meta property="og:image" content="https://www.exobooster.site/pwa/icon-512.png" />
-    <!-- Installable app (add to home screen) -->
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#ffffff" />
-    <link rel="apple-touch-icon" href="/pwa/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="Exo Booster" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <script>
-      // before anything draws: theme, page language, and whether this browser can space flex items with gap
-      // (same rules as src/ui/theme.js and LanguageContext; ui.css has margins for html.no-flexgap)
-      try {
-        var th = null, l = null;
-        try { th = localStorage.getItem("exo.theme"); l = localStorage.getItem("language"); } catch (e) { /* storage blocked */ }
-        var dark = th === "dark" || (th !== "light" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
-        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", dark ? "#19141C" : "#FFFFFF");
-        l = String(l || navigator.language || "en").slice(0, 2);
-        document.documentElement.lang = l === "fr" ? "fr" : "en";
-        var f = document.createElement("div");
-        f.style.cssText = "display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden";
-        f.appendChild(document.createElement("div")); f.appendChild(document.createElement("div"));
-        document.documentElement.appendChild(f);
-        if (f.scrollHeight !== 1) document.documentElement.className += " no-flexgap";
-        f.parentNode.removeChild(f);
-        // iPhone / iPad (Safari, Chrome, in-app browsers): no zoom-in when a field is tapped (iOS still lets
-        // people pinch to zoom)
-        if (/iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
-          var vp = document.querySelector('meta[name="viewport"]');
-          if (vp) vp.setAttribute("content", vp.getAttribute("content") + ", maximum-scale=1");
-        }
-      } catch (e) { /* defaults */ }
-      // visitors on the landing / order pages: their country (Vercel edge, same domain) starts
-      // downloading now, in parallel with the app (src/visitorCountry.js picks them up)
-      try {
-        var seen = null;
-        try { seen = localStorage.getItem("exo.session"); } catch (e) { /* storage blocked */ }
-        if (seen !== "1" && window.fetch && /^\/(order|auth)?\/?$/.test(location.pathname)) {
-          var json = function (r) { return r.ok ? r.json() : null; };
-          var none = function () { return null; };
-          window.__exoEarly = {
-            geo: fetch("/api/geo").then(json).catch(none)
-          };
-        }
-      } catch (e) { /* the app asks later */ }
-    </script>
-    <style>
-      /* splash shown until the app has loaded (replaced by React) */
-      html, body { margin: 0; background: #FBF9FA; }
-      html[data-theme="dark"], html[data-theme="dark"] body { background: #0F0B11; }
-      .boot { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #6B5F70; text-align: center; padding: 24px; box-sizing: border-box; }
-      .boot img { width: 120px; height: auto; margin-bottom: 22px; }
-      .boot-spin { width: 28px; height: 28px; border-radius: 50%; border: 3px solid #B4009E; border-right-color: transparent; animation: bootspin .7s linear infinite; }
-      html[data-theme="dark"] .boot-spin { border-color: #FF3ADF; border-right-color: transparent; }
-      .boot-slow { display: none; margin-top: 18px; font-size: 14px; max-width: 280px; line-height: 1.4; }
-      @keyframes bootspin { to { transform: rotate(360deg); } }
-    </style>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7CB417GW1Q"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-      gtag('config', 'G-7CB417GW1Q');
-    </script>
-    <script type="module" crossorigin src="/assets/index-D1LJJKlY.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BgFKLCJ7.css">
-    <script type="module">import.meta.url;import("_").catch(()=>1);(async function*(){})().next();if(location.protocol!="file:"){window.__vite_is_modern_browser=true}</script>
-    <script type="module">!function(){if(window.__vite_is_modern_browser)return;console.warn("vite: loading legacy chunks, syntax error above and the same error below should be ignored");var e=document.getElementById("vite-legacy-polyfill"),n=document.createElement("script");n.src=e.src,n.onload=function(){System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))},document.body.appendChild(n)}();</script>
-  </head>
-  <body>
-    <div id="root">
-      <div class="boot">
-        <img src="/logopng 1.png" alt="Exo Booster" width="120" height="38" />
-        <div class="boot-spin"></div>
-        <p class="boot-slow" id="boot-slow">Taking a while? Check your connection, or open this page in Chrome.<br />Ça prend du temps ? Vérifiez votre connexion, ou ouvrez cette page dans Chrome.</p>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ==================== THEME: ORIGINAL PURPLE (DEFAULT) ==================== */
+    :root, body.theme-original {
+      --bg-body: #0a0a0f;
+      --bg-card: rgba(20, 20, 30, 0.7);
+      --bg-card-border: rgba(255, 255, 255, 0.1);
+      --bg-input: rgba(255, 255, 255, 0.05);
+      --bg-input-focus: rgba(255, 255, 255, 0.08);
+      --bg-server-info: rgba(102, 126, 234, 0.1);
+      --bg-server-info-border: rgba(102, 126, 234, 0.3);
+      --bg-server-option: rgba(255, 255, 255, 0.06);
+      --bg-server-option-border: rgba(255, 255, 255, 0.1);
+      --bg-server-selection: rgba(15, 15, 25, 0.95);
+      --bg-code-box: rgba(0, 0, 0, 0.4);
+      --bg-code-box-border: rgba(255, 255, 255, 0.1);
+      --bg-copy-btn: rgba(255, 255, 255, 0.1);
+      --bg-copy-btn-border: rgba(255, 255, 255, 0.2);
+      --bg-faq: rgba(255, 255, 255, 0.03);
+      --bg-faq-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.85);
+      --text-muted: rgba(255, 255, 255, 0.6);
+      --text-dim: rgba(255, 255, 255, 0.5);
+      --text-faint: rgba(255, 255, 255, 0.4);
+      --text-placeholder: rgba(255, 255, 255, 0.4);
+      --accent-1: #667eea;
+      --accent-2: #764ba2;
+      --accent-success: #00d4aa;
+      --accent-error: #ff6b6b;
+      --accent-warn: #ffa500;
+      --accent-link: #58a6ff;
+      --input-border: rgba(255, 255, 255, 0.1);
+      --card-shadow: 0 20px 80px rgba(0, 0, 0, 0.5);
+      --footer-border: rgba(255, 255, 255, 0.1);
+      --orb-opacity: 0.3;
+      --navbar-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      --code-color: #00d4aa;
+      --active-dot: #00d4aa;
+      --verified: #1d9bf0;
+    }
+
+    /* ==================== THEME: BLUE DARK ==================== */
+    body.theme-dark {
+      --bg-body: #000000;
+      --bg-card: rgba(15, 15, 20, 0.95);
+      --bg-card-border: rgba(255, 255, 255, 0.08);
+      --bg-input: rgba(255, 255, 255, 0.03);
+      --bg-input-focus: rgba(59, 130, 246, 0.1);
+      --bg-server-info: rgba(59, 130, 246, 0.08);
+      --bg-server-info-border: rgba(59, 130, 246, 0.25);
+      --bg-server-option: rgba(255, 255, 255, 0.03);
+      --bg-server-option-border: rgba(255, 255, 255, 0.06);
+      --bg-server-selection: rgba(10, 10, 15, 0.98);
+      --bg-code-box: rgba(0, 0, 0, 0.6);
+      --bg-code-box-border: rgba(255, 255, 255, 0.08);
+      --bg-copy-btn: rgba(255, 255, 255, 0.05);
+      --bg-copy-btn-border: rgba(255, 255, 255, 0.15);
+      --bg-faq: rgba(255, 255, 255, 0.02);
+      --bg-faq-border: rgba(255, 255, 255, 0.06);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.85);
+      --text-muted: rgba(255, 255, 255, 0.55);
+      --text-dim: rgba(255, 255, 255, 0.45);
+      --text-faint: rgba(255, 255, 255, 0.35);
+      --text-placeholder: rgba(255, 255, 255, 0.4);
+      --accent-1: #3b82f6;
+      --accent-2: #2563eb;
+      --accent-success: #00d4aa;
+      --accent-error: #e11d48;
+      --accent-warn: #d97706;
+      --accent-link: #0969da;
+      --input-border: rgba(255, 255, 255, 0.08);
+      --card-shadow: 0 20px 80px rgba(0, 0, 0, 0.8);
+      --footer-border: rgba(255, 255, 255, 0.08);
+      --orb-opacity: 0.15;
+      --navbar-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      --code-color: #00d4aa;
+      --active-dot: #00d4aa;
+      --verified: #1d9bf0;
+    }
+
+    /* ==================== THEME: LIGHT ==================== */
+    body.theme-light {
+      --bg-body: #eef1f7;
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --bg-card-border: rgba(15, 23, 42, 0.08);
+      --bg-input: rgba(15, 23, 42, 0.035);
+      --bg-input-focus: rgba(102, 126, 234, 0.07);
+      --bg-server-info: rgba(102, 126, 234, 0.08);
+      --bg-server-info-border: rgba(102, 126, 234, 0.28);
+      --bg-server-option: rgba(15, 23, 42, 0.03);
+      --bg-server-option-border: rgba(15, 23, 42, 0.08);
+      --bg-server-selection: rgba(255, 255, 255, 0.98);
+      --bg-code-box: rgba(15, 23, 42, 0.035);
+      --bg-code-box-border: rgba(15, 23, 42, 0.1);
+      --bg-copy-btn: rgba(15, 23, 42, 0.05);
+      --bg-copy-btn-border: rgba(15, 23, 42, 0.1);
+      --bg-faq: rgba(15, 23, 42, 0.025);
+      --bg-faq-border: rgba(15, 23, 42, 0.06);
+      --text-primary: #0f172a;
+      --text-secondary: rgba(15, 23, 42, 0.85);
+      --text-muted: rgba(15, 23, 42, 0.62);
+      --text-dim: rgba(15, 23, 42, 0.5);
+      --text-faint: rgba(15, 23, 42, 0.42);
+      --text-placeholder: rgba(15, 23, 42, 0.4);
+      --accent-1: #667eea;
+      --accent-2: #764ba2;
+      --accent-success: #059669;
+      --accent-error: #e11d48;
+      --accent-warn: #d97706;
+      --accent-link: #0969da;
+      --input-border: rgba(15, 23, 42, 0.1);
+      --card-shadow: 0 10px 40px rgba(102, 126, 234, 0.12), 0 2px 8px rgba(15, 23, 42, 0.04);
+      --footer-border: rgba(15, 23, 42, 0.08);
+      --orb-opacity: 0.2;
+      --navbar-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --code-color: #059669;
+      --active-dot: #10b981;
+      --verified: #1d9bf0;
+    }
+
+    /* ==================== BLUE-DARK SPECIFIC OVERRIDES ==================== */
+    body.theme-dark .bg-gradient {
+      background: radial-gradient(circle at 30% 40%, rgba(59, 130, 246, 0.14) 0%, transparent 60%),
+                  radial-gradient(circle at 70% 70%, rgba(37, 99, 235, 0.14) 0%, transparent 60%),
+                  var(--bg-body);
+    }
+    body.theme-dark .orb-1 { background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%); }
+    body.theme-dark .orb-2 { background: linear-gradient(135deg, #93c5fd 0%, #2563eb 100%); }
+    body.theme-dark .nav-brand-logo,
+    body.theme-dark .sidebar-avatar,
+    body.theme-dark .logo {
+      background: linear-gradient(135deg, #60a5fa, #3b82f6);
+      box-shadow: 0 10px 40px rgba(59, 130, 246, 0.4);
+    }
+    body.theme-dark .nav-brand-logo { box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); }
+    body.theme-dark .logo-ring { border-top-color: #60a5fa; border-right-color: #3b82f6; }
+    body.theme-dark .title,
+    body.theme-dark .sidebar-header h3,
+    body.theme-dark .section-title {
+      background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    body.theme-dark .card::before {
+      background: linear-gradient(90deg, transparent, #60a5fa, #3b82f6, transparent);
+    }
+    body.theme-dark .btn-generate {
+      background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+    }
+    body.theme-dark .btn-generate:hover:not(:disabled) {
+      box-shadow: 0 15px 40px rgba(59, 130, 246, 0.5);
+    }
+    body.theme-dark .spinner {
+      border-color: rgba(59, 130, 246, 0.2);
+      border-top-color: #3b82f6;
+    }
+    body.theme-dark .input:focus {
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    }
+    body.theme-dark .toast {
+      background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+      box-shadow: 0 10px 40px rgba(59, 130, 246, 0.4);
+    }
+    body.theme-dark .server-option:hover,
+    body.theme-dark .server-option.selected {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: #3b82f6;
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.15);
+    }
+    body.theme-dark .sidebar-link:hover { color: var(--accent-1); }
+    body.theme-dark .sidebar-link i { color: var(--accent-1); }
+    body.theme-dark .theme-option.active {
+      background: rgba(59, 130, 246, 0.15);
+      border-color: rgba(59, 130, 246, 0.35);
+      color: var(--accent-1);
+    }
+    body.theme-dark .feature-icon {
+      background: rgba(59, 130, 246, 0.15);
+      color: #3b82f6;
+    }
+    body.theme-dark .feature-card:hover {
+      border-color: rgba(59, 130, 246, 0.4);
+      box-shadow: 0 12px 40px rgba(59, 130, 246, 0.2);
+    }
+    body.theme-dark .notif-block {
+      background: rgba(59, 130, 246, 0.06);
+      border-color: rgba(59, 130, 246, 0.35);
+    }
+    body.theme-dark .notif-block ol li::before {
+      background: rgba(59, 130, 246, 0.12);
+      border-color: rgba(59, 130, 246, 0.25);
+      color: var(--accent-1);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-body);
+      color: var(--text-primary);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .bg-gradient {
+      position: fixed;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at 30% 40%, rgba(102, 126, 234, 0.15) 0%, transparent 60%),
+                  radial-gradient(circle at 70% 70%, rgba(118, 75, 162, 0.15) 0%, transparent 60%),
+                  var(--bg-body);
+      z-index: 0;
+      transition: background 0.3s ease;
+    }
+
+    .glow-orb {
+      position: fixed;
+      width: 550px; height: 550px;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: var(--orb-opacity);
+      z-index: 1;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .orb-1 { top: -200px; left: -200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .orb-2 { bottom: -200px; right: -200px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+
+    /* NAVBAR - FIXED UPAR */
+    .navbar {
+      position: fixed; top: 0; left: 0; width: 100%; height: 70px;
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--bg-card-border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; z-index: 1000;
+      box-shadow: var(--navbar-shadow);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .nav-brand {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-brand-logo {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white; width: 40px; height: 40px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .nav-brand-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .nav-brand-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text-primary);
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+    }
+    .verified-tick {
+      color: var(--verified);
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-brand-tagline {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+      margin-top: 4px;
+      line-height: 1.2;
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; z-index: 10; position: relative; }
+
+    .nav-icon-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--bg-input); border: 1px solid var(--input-border);
+      color: var(--text-primary); display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 15px; transition: all 0.25s ease;
+    }
+    .nav-icon-btn:hover { background: var(--accent-1); color: #fff; border-color: var(--accent-1); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3); }
+
+    /* THEME DROPDOWN MENU */
+    .theme-dropdown {
+      position: absolute; top: 52px; right: 48px;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--bg-card-border);
+      border-radius: 14px;
+      padding: 6px;
+      min-width: 180px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+      z-index: 1200;
+      opacity: 0;
+      transform: translateY(-10px) scale(0.95);
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .theme-dropdown.show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .theme-dropdown-title {
+      font-size: 10px; text-transform: uppercase; letter-spacing: 1.2px;
+      color: var(--text-faint); font-weight: 600; padding: 8px 12px 6px;
+    }
+    .theme-option {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 9px; cursor: pointer;
+      transition: all 0.2s ease; font-size: 13.5px; font-weight: 500;
+      color: var(--text-secondary); border: 1px solid transparent;
+    }
+    .theme-option:hover { background: var(--bg-input-focus); color: var(--text-primary); }
+    .theme-option.active { background: rgba(102, 126, 234, 0.15); border-color: rgba(102, 126, 234, 0.35); color: var(--accent-1); font-weight: 600; }
+    .theme-option-left { display: flex; align-items: center; gap: 10px; }
+    .theme-option-left i { font-size: 14px; width: 16px; text-align: center; }
+    .theme-check { font-size: 12px; color: var(--accent-1); opacity: 0; transition: opacity 0.2s ease; }
+    .theme-option.active .theme-check { opacity: 1; }
+
+    /* SIDEBAR MENU */
+    .sidebar-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+      z-index: 1500; opacity: 0; pointer-events: none; transition: opacity 0.35s ease;
+    }
+    .sidebar-overlay.show { opacity: 1; pointer-events: auto; }
+
+    .sidebar {
+      position: fixed; top: 0; right: -320px; width: 300px; height: 100vh;
+      background: var(--bg-card); backdrop-filter: blur(20px);
+      border-left: 1px solid var(--bg-card-border);
+      z-index: 1600; display: flex; flex-direction: column;
+      transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+      box-shadow: -15px 0 40px rgba(0,0,0,0.2);
+    }
+    .sidebar.show { right: 0; }
+
+    .sidebar-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px; border-bottom: 1px solid var(--footer-border);
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+      position: relative;
+    }
+
+    .sidebar-back {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--bg-input); border: 1px solid var(--input-border);
+      color: var(--text-primary); display: flex; align-items: center; justify-content: center;
+      font-size: 16px; cursor: pointer; transition: 0.25s;
+    }
+    .sidebar-back:hover { background: var(--accent-1); color: white; transform: translateX(-3px); }
+
+    .sidebar-title-wrapper {
+      display: flex; align-items: center; gap: 10px;
+      position: absolute; left: 50%; transform: translateX(-50%);
+    }
+    .sidebar-avatar {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 16px;
+      box-shadow: 0 4px 10px rgba(102, 126, 234, 0.4);
+    }
+    .sidebar-header h3 {
+      font-size: 18px; font-weight: 700;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+    }
+
+    .sidebar-close {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255, 107, 107, 0.15);
+      border: 1px solid rgba(255, 107, 107, 0.3);
+      color: #ff6b6b; display: flex; align-items: center; justify-content: center;
+      font-size: 18px; cursor: pointer; transition: 0.3s;
+      margin-left: auto;
+    }
+    .sidebar-close:hover { background: #ff6b6b; color: white; transform: rotate(90deg) scale(1.1); box-shadow: 0 0 15px rgba(255, 107, 107, 0.5); }
+
+    .sidebar-links {
+      flex: 1; overflow-y: auto; padding: 15px 20px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .sidebar-section-title {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px;
+      color: var(--text-faint); font-weight: 600;
+      margin-top: 18px; margin-bottom: 8px; text-align: center;
+    }
+    .sidebar-link {
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; padding: 12px 14px; border-radius: 12px;
+      color: var(--text-secondary); text-decoration: none;
+      font-size: 14px; font-weight: 500; transition: all 0.25s ease;
+      cursor: pointer; background: transparent; border: 1px solid transparent;
+    }
+    .sidebar-link:hover {
+      background: var(--bg-input-focus);
+      border-color: var(--bg-card-border);
+      color: var(--accent-1);
+      transform: scale(1.02);
+    }
+    .sidebar-link i { font-size: 16px; color: var(--accent-1); transition: 0.25s; }
+    .sidebar-link:hover i { transform: scale(1.1); }
+    .sidebar-footer {
+      padding: 20px; border-top: 1px solid var(--footer-border);
+      text-align: center; font-size: 11px; color: var(--text-faint);
+      background: var(--bg-input);
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      position: relative; z-index: 10; min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      padding: 100px 20px 40px 20px;
+      gap: 20px;
+    }
+
+    .card {
+      width: 100%; max-width: 480px;
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--bg-card-border);
+      border-radius: 26px; padding: 32px 28px;
+      box-shadow: var(--card-shadow); position: relative; overflow: hidden;
+      animation: slideIn 0.5s ease;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #667eea, #764ba2, transparent);
+    }
+
+    .header { text-align: center; margin-bottom: 18px; }
+    .logo-container { width: 78px; height: 78px; margin: 0 auto 14px; position: relative; }
+    .logo-ring {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      border: 3px solid transparent; border-top-color: #667eea; border-right-color: #764ba2;
+      border-radius: 50%; animation: spin 3s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .logo {
+      width: 100%; height: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 34px; color: white; box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
+      overflow: hidden;
+    }
+    .title {
+      font-size: 26px; font-weight: 700; margin-bottom: 4px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .subtitle { font-size: 13px; color: var(--text-muted); font-weight: 400; }
+
+    .server-info {
+      background: var(--bg-server-info); border: 1px solid var(--bg-server-info-border);
+      border-radius: 16px; padding: 15px; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      cursor: pointer; transition: all 0.3s ease;
+    }
+    .server-info:hover { border-color: var(--accent-1); transform: translateY(-2px); }
+    .server-info-left { display: flex; align-items: center; gap: 12px; flex: 1; }
+    .server-info-left > i { color: var(--accent-1); font-size: 20px; flex-shrink: 0; }
+    .server-details { flex: 1; }
+    .server-name { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; color: var(--text-primary); }
+    .server-stats { display: flex; gap: 20px; font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .server-stat { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; }
+    .server-stat-label {
+      font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;
+      color: var(--text-faint); font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 4px;
+    }
+    .server-stat-label i { font-size: 9px; }
+    .server-stat-value {
+      font-size: 13px; font-weight: 600; color: var(--text-primary);
+      display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 18px;
+    }
+    .server-stat-value i { font-size: 10px; }
+    .change-server-btn {
+      background: var(--bg-input); border: 1px solid var(--input-border);
+      color: var(--text-primary); padding: 8px 16px; border-radius: 10px;
+      font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.3s ease; white-space: nowrap;
+    }
+    .change-server-btn:hover { background: var(--bg-input-focus); transform: translateY(-2px); }
+
+    .server-selection {
+      display: none; background: var(--bg-server-selection); border: 1px solid var(--bg-card-border);
+      border-radius: 16px; padding: 15px; margin-bottom: 20px; max-height: 320px; overflow-y: auto;
+    }
+    .server-selection.show { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    .server-selection-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; color: var(--text-secondary); text-align: center; }
+    .server-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .server-option {
+      background: var(--bg-server-option); border: 1px solid var(--bg-server-option-border);
+      border-radius: 12px; padding: 12px 16px; cursor: pointer; transition: all 0.25s ease;
+      display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 14px;
+      color: var(--text-secondary); text-align: center;
+    }
+    .server-option:hover { background: rgba(102, 126, 234, 0.15); border-color: rgba(102, 126, 234, 0.4); color: var(--text-primary); transform: translateY(-2px); }
+    .server-option.selected { background: rgba(102, 126, 234, 0.2); border-color: #667eea; color: var(--text-primary); box-shadow: 0 0 20px rgba(102, 126, 234, 0.15); }
+
+    .instruction-box {
+      background: rgba(0, 212, 170, 0.06); border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 16px; margin-bottom: 18px; overflow: hidden; transition: all 0.3s ease;
+    }
+    .instruction-box.expanded { border-color: rgba(0, 212, 170, 0.4); background: rgba(0, 212, 170, 0.08); }
+    .instruction-intro { padding: 14px 18px; display: flex; align-items: flex-start; gap: 12px; border-bottom: 1px solid rgba(0, 212, 170, 0.1); }
+    .instruction-intro i { color: #00d4aa; font-size: 18px; margin-top: 2px; flex-shrink: 0; }
+    .instruction-intro p { font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; }
+    .instruction-intro .highlight { color: var(--accent-1); font-weight: 500; }
+    .instruction-toggle {
+      width: 100%; padding: 10px 20px 12px 20px; background: transparent; border: none;
+      color: var(--text-muted); font-family: inherit; font-size: 13px; font-weight: 500;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.3s ease;
+    }
+    .instruction-toggle:hover { color: var(--text-primary); }
+    .instruction-toggle i { font-size: 12px; transition: transform 0.3s ease; }
+    .instruction-box.expanded .instruction-toggle i { transform: rotate(180deg); }
+    .instruction-toggle.glow { animation: pulse-glow 2s ease-in-out infinite; }
+    @keyframes pulse-glow { 0%, 100% { color: var(--text-dim); } 50% { color: #00d4aa; } }
+    .instruction-content { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease; padding: 0 18px; }
+    .instruction-box.expanded .instruction-content { max-height: 900px; padding: 0 18px 18px 18px; }
+    .instruction-content-inner { border-top: 1px solid rgba(0, 212, 170, 0.12); padding-top: 14px; }
+    .instruction-steps { list-style: none; padding: 0; margin: 0; counter-reset: step; }
+    .instruction-steps li {
+      counter-increment: step; padding: 4px 0 4px 32px; position: relative;
+      font-size: 13px; color: var(--text-secondary); line-height: 1.5;
+    }
+    .instruction-steps li::before {
+      content: counter(step); position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+      width: 22px; height: 22px; background: rgba(0, 212, 170, 0.1); border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 600; color: #00d4aa;
+    }
+    .instruction-steps li strong { color: var(--text-primary); font-weight: 500; }
+    .instruction-steps li .highlight { color: #00d4aa; font-weight: 500; }
+    .instruction-steps li .icon-dots { display: inline-block; font-weight: 700; color: #00d4aa; letter-spacing: 1px; }
+    .instruction-steps.nested { counter-reset: step; }
+    .instruction-steps.nested li { font-size: 12.5px; padding: 3px 0 3px 28px; }
+    .instruction-steps.nested li::before { width: 20px; height: 20px; font-size: 9px; background: rgba(0, 212, 170, 0.08); border-color: rgba(0, 212, 170, 0.2); }
+
+    .manual-block { background: rgba(0, 212, 170, 0.04); border: 1px solid rgba(0, 212, 170, 0.15); border-radius: 10px; padding: 12px 14px; }
+    .manual-note { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; line-height: 1.5; }
+    .notif-block { margin-top: 14px; padding: 12px 14px; background: rgba(102, 126, 234, 0.06); border: 1px dashed rgba(102, 126, 234, 0.35); border-radius: 10px; }
+    .notif-block-title { font-size: 12.5px; font-weight: 600; color: var(--accent-1); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .notif-block-title i { font-size: 13px; }
+    .notif-block ol { list-style: none; padding: 0; margin: 0; counter-reset: step; }
+    .notif-block ol li {
+      counter-increment: step; padding: 3px 0 3px 28px; position: relative;
+      font-size: 12.5px; color: var(--text-secondary); line-height: 1.5;
+    }
+    .notif-block ol li::before {
+      content: counter(step); position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+      width: 20px; height: 20px; background: rgba(102, 126, 234, 0.12); border: 1px solid rgba(102, 126, 234, 0.25);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 9px; font-weight: 600; color: var(--accent-1);
+    }
+    .notif-block ol li strong { color: var(--text-primary); font-weight: 500; }
+
+    .form-group { margin-bottom: 16px; }
+    .label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 13.5px; color: var(--text-secondary); }
+    .input-wrapper { position: relative; }
+    .input-icon { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--text-dim); font-size: 18px; }
+    .input {
+      width: 100%; padding: 15px 20px 15px 55px; background: var(--bg-input);
+      border: 2px solid var(--input-border); border-radius: 16px; color: var(--text-primary);
+      font-size: 15px; font-family: inherit; transition: all 0.3s ease;
+    }
+    .input:focus { outline: none; border-color: var(--accent-1); background: var(--bg-input-focus); box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1); }
+    .input::placeholder { color: var(--text-placeholder); }
+    .hint { font-size: 12px; color: var(--text-dim); margin-top: 6px; display: flex; align-items: center; gap: 6px; }
+    .hint i { font-size: 11px; }
+
+    .btn {
+      width: 100%; padding: 15px; border: none; border-radius: 16px;
+      font-size: 15.5px; font-weight: 600; font-family: inherit; cursor: pointer;
+      transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .btn-generate { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3); margin-bottom: 15px; }
+    .btn-generate:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5); }
+    .btn-generate:disabled { opacity: 0.7; cursor: not-allowed; }
+    .btn-copy { background: var(--bg-copy-btn); color: var(--text-primary); border: 1px solid var(--bg-copy-btn-border); display: none; }
+    .btn-copy:hover { background: var(--bg-input-focus); transform: translateY(-2px); }
+
+    .loading { display: none; text-align: center; margin: 20px 0; }
+    .spinner { width: 45px; height: 45px; border: 4px solid rgba(102, 126, 234, 0.2); border-radius: 50%; border-top-color: #667eea; animation: spin 1s linear infinite; margin: 0 auto 12px; }
+    .loading-text { color: var(--text-muted); font-size: 14px; }
+
+    .code-box {
+      background: var(--bg-code-box); border: 2px solid var(--bg-code-box-border);
+      border-radius: 16px; padding: 20px; text-align: center; margin-bottom: 15px;
+      min-height: 70px; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;
+    }
+    .code-box.has-code { border-color: rgba(0, 212, 170, 0.5); background: rgba(0, 212, 170, 0.05); }
+    .code-box.has-error { border-color: rgba(255, 107, 107, 0.5); background: rgba(255, 107, 107, 0.05); }
+    .code-placeholder { color: var(--text-faint); font-size: 14px; }
+    .code-value { font-size: 24px; font-weight: 700; letter-spacing: 3px; color: var(--code-color); font-family: 'Courier New', monospace; display: flex; align-items: center; gap: 12px; }
+    .code-value i { font-size: 22px; }
+    .error-value { color: #ff6b6b; font-size: 14px; display: flex; align-items: center; gap: 10px; }
+
+    .info-section { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--footer-border); }
+    .info-title { font-size: 14.5px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; text-align: left; }
+    .info-text { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; margin-bottom: 18px; text-align: left; }
+
+    .faq-item { background: var(--bg-faq); border: 1px solid var(--bg-faq-border); border-radius: 10px; margin-bottom: 8px; overflow: hidden; transition: all 0.3s ease; }
+    .faq-item.expanded { border-color: rgba(102, 126, 234, 0.3); }
+    .faq-question {
+      width: 100%; padding: 12px 16px; background: transparent; border: none;
+      color: var(--text-secondary); font-family: inherit; font-size: 13px; font-weight: 500;
+      text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: color 0.2s ease;
+    }
+    .faq-question:hover { color: var(--text-primary); }
+    .faq-question i { font-size: 11px; color: var(--text-faint); transition: transform 0.3s ease; flex-shrink: 0; }
+    .faq-item.expanded .faq-question i { transform: rotate(90deg); color: var(--accent-1); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.3s ease; padding: 0 16px 0 36px; font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
+    .faq-item.expanded .faq-answer { max-height: 400px; padding: 0 16px 14px 36px; }
+    .faq-item.disclaimer .faq-question { color: #ffa500; }
+    .faq-item.disclaimer .faq-question i { color: #ffa500; }
+    .faq-item.disclaimer.expanded { border-color: rgba(255, 165, 0, 0.4); background: rgba(255, 165, 0, 0.05); }
+
+    .features-section { max-width: 480px; width: 100%; text-align: center; }
+    .section-title {
+      font-size: 21px; font-weight: 700; margin-bottom: 6px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .section-subtitle { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; }
+    .features-grid { display: grid; grid-template-columns: 1fr; gap: 12px; text-align: left; }
+    .feature-card { background: var(--bg-card); backdrop-filter: blur(16px); border: 1px solid var(--bg-card-border); border-radius: 18px; padding: 16px 18px; transition: all 0.3s ease; }
+    .feature-card:hover { transform: translateY(-4px); border-color: rgba(102, 126, 234, 0.4); box-shadow: 0 12px 40px rgba(102, 126, 234, 0.2); }
+    .feature-icon { width: 38px; height: 38px; background: rgba(102, 126, 234, 0.15); color: #667eea; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; margin-bottom: 10px; }
+    .feature-card h3 { font-size: 14.5px; font-weight: 600; margin-bottom: 5px; color: var(--text-primary); }
+    .feature-card p { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
+
+    /* FOOTER */
+    .footer { width: 100%; max-width: 480px; border-top: 1px solid var(--footer-border); padding: 32px 0 18px 0; margin-top: 12px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 22px; font-size: 12px; }
+    .footer-col h4 { font-weight: 600; margin-bottom: 10px; color: var(--text-primary); font-size: 13px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .footer-col ul li a { color: var(--text-muted); text-decoration: none; transition: color 0.2s ease; cursor: pointer; font-size: 12px; }
+    .footer-col ul li a:hover { color: var(--accent-1); }
+
+    .footer-bottom {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      border-top: 1px solid var(--footer-border);
+      padding-top: 18px;
+    }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;
+      padding: 14px 22px; border-radius: 14px; font-size: 13px; font-weight: 500;
+      display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
+      z-index: 2000; opacity: 0; transition: all 0.3s cubic-bezier(0.77, 0, 0.175, 1); pointer-events: none; max-width: 90vw;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast.error { background: linear-gradient(135deg, #ff6b6b 0%, #cc4a4a 100%); box-shadow: 0 10px 40px rgba(255, 107, 107, 0.4); }
+    .toast i { font-size: 16px; }
+
+    @media (max-width: 580px) {
+      .card { padding: 28px 18px; border-radius: 22px; backdrop-filter: none; }
+      .navbar { backdrop-filter: none; padding: 0 16px; height: 64px; }
+      .container { padding: 88px 14px 30px 14px; }
+      .title { font-size: 23px; }
+      .logo-container { width: 68px; height: 68px; }
+      .logo { font-size: 28px; }
+      .nav-brand-title { font-size: 15.5px; }
+      .nav-brand-tagline { font-size: 9.5px; }
+      .nav-brand-logo { width: 36px; height: 36px; }
+      .theme-dropdown { right: 10px; }
+      .sidebar { backdrop-filter: none; }
+      .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 20px; }
+    }
+  </style>
+</head>
+<body class="theme-original">
+  <div class="bg-gradient"></div>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <!-- NAVBAR (FIXED UPAR) -->
+  <header class="navbar">
+    <a class="nav-brand" href="/">
+      <div class="nav-brand-logo">
+        <i class="fas fa-bolt"></i>
+      </div>
+      <div class="nav-brand-text">
+        <div class="nav-brand-title">
+          JAWAD-MD
+          <span class="verified-tick" title="Verified"><i class="fas fa-circle-check"></i></span>
+        </div>
+        <div class="nav-brand-tagline">AI Assistant &amp; Cloud Gateway</div>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" id="themeBtnNav" title="Theme">
+        <i class="fas fa-palette"></i>
+      </button>
+      <button class="nav-icon-btn" id="menuBtn" title="Open Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <div class="theme-dropdown" id="themeDropdown">
+        <div class="theme-dropdown-title">Select Theme</div>
+        <div class="theme-option active" data-theme="theme-original">
+          <div class="theme-option-left">
+            <i class="fas fa-wand-magic-sparkles"></i>
+            <span>Original</span>
+          </div>
+          <i class="fas fa-check theme-check"></i>
+        </div>
+        <div class="theme-option" data-theme="theme-light">
+          <div class="theme-option-left">
+            <i class="fas fa-sun"></i>
+            <span>Light Theme</span>
+          </div>
+          <i class="fas fa-check theme-check"></i>
+        </div>
+        <div class="theme-option" data-theme="theme-dark">
+          <div class="theme-option-left">
+            <i class="fas fa-moon"></i>
+            <span>Dark Theme</span>
+          </div>
+          <i class="fas fa-check theme-check"></i>
+        </div>
       </div>
     </div>
-    <noscript><p style="text-align:center;font-family:sans-serif;padding:24px">Please turn on JavaScript, or open this page in Chrome. · Activez JavaScript, ou ouvrez cette page dans Chrome.</p></noscript>
-    <script>
-      setTimeout(function () { var s = document.getElementById("boot-slow"); if (s) s.style.display = "block"; }, 12000);
-    </script>
-    <script nomodule>!function(){var e=document,t=e.createElement("script");if(!("noModule"in t)&&"onbeforeload"in t){var n=!1;e.addEventListener("beforeload",(function(e){if(e.target===t)n=!0;else if(!e.target.hasAttribute("nomodule")||!n)return;e.preventDefault()}),!0),t.type="module",t.src=".",e.head.appendChild(t),t.remove()}}();</script>
-    <script nomodule crossorigin id="vite-legacy-polyfill" src="/assets/polyfills-legacy-DUkSQDrJ.js"></script>
-    <script nomodule crossorigin id="vite-legacy-entry" data-src="/assets/index-legacy-Dj3R0XzI.js">System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))</script>
-  </body>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <aside class="sidebar" id="sidebarMenu">
+    <div class="sidebar-header">
+      <button class="sidebar-back" id="sidebarBackBtn" title="Go Back">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <div class="sidebar-title-wrapper">
+        <div class="sidebar-avatar">
+          <i class="fas fa-bolt"></i>
+        </div>
+        <h3>MENU</h3>
+      </div>
+      <button class="sidebar-close" id="sidebarClose" title="Close Menu">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="sidebar-links">
+      <div class="sidebar-section-title">Services</div>
+      <a href="/services#instant-support" class="sidebar-link"><i class="fas fa-headset"></i> Instant Support</a>
+      <a href="/services#lead-capture" class="sidebar-link"><i class="fas fa-user-plus"></i> Lead Capture</a>
+      <a href="/services#order-automation" class="sidebar-link"><i class="fas fa-shopping-cart"></i> Order Automation</a>
+
+      <div class="sidebar-section-title">Resources</div>
+      <a href="/resources#about-us" class="sidebar-link"><i class="fas fa-info-circle"></i> About Us</a>
+      <a href="/resources#blogs" class="sidebar-link"><i class="fas fa-blog"></i> Blogs</a>
+      <a href="/resources#store" class="sidebar-link"><i class="fas fa-store"></i> Store</a>
+      <a href="/resources#video-tutorials" class="sidebar-link"><i class="fas fa-video"></i> Video Tutorials</a>
+
+      <div class="sidebar-section-title">Support</div>
+      <a href="/support#contact" class="sidebar-link"><i class="fas fa-envelope"></i> Contact</a>
+      <a href="/support#privacy" class="sidebar-link"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+      <a href="/support#terms" class="sidebar-link"><i class="fas fa-file-contract"></i> Terms of Use</a>
+    </div>
+    <div class="sidebar-footer">
+      <p>© 2026 JAWAD-MD</p>
+    </div>
+  </aside>
+
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <div class="logo-container">
+          <div class="logo-ring"></div>
+          <div class="logo">
+            <i class="fas fa-bolt"></i>
+          </div>
+        </div>
+        <h1 class="title">
+          JAWAD-MD
+        </h1>
+        <p class="subtitle">Generate Your Pairing Code</p>
+      </div>
+
+      <div class="server-info" id="serverInfo">
+        <div class="server-info-left">
+          <i class="fas fa-server"></i>
+          <div class="server-details">
+            <span class="server-name" id="currentServerName">Select Server</span>
+            <div class="server-stats" id="serverStats">
+              <div class="server-stat" id="activeStat">
+                <span class="server-stat-label" id="activeLabel">
+                  <i class="fas fa-circle" style="color: var(--active-dot);"></i> Active
+                </span>
+                <span class="server-stat-value" id="activeCount">--</span>
+              </div>
+              <div class="server-stat" id="limitStat">
+                <span class="server-stat-label">
+                  <i class="fas fa-users"></i> Limit
+                </span>
+                <span class="server-stat-value" id="serverLimit">50</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="change-server-btn">
+          <i class="fas fa-chevron-down"></i>
+          Select
+        </div>
+      </div>
+
+      <div class="server-selection" id="serverSelection">
+        <div class="server-selection-title" id="serverSelectionTitle">Select a Server (1-200)</div>
+        <div class="server-grid" id="serverGrid"></div>
+      </div>
+
+      <div class="instruction-box" id="instructionBox">
+        <div class="instruction-intro">
+          <i class="fas fa-info-circle"></i>
+          <p>
+            Select a server, enter your WhatsApp number, and click <span class="highlight">Generate Pair Code</span> to get your 8-digit pairing code.
+          </p>
+        </div>
+        <button class="instruction-toggle glow" id="instructionToggle">
+          <span>Show Instructions</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="instruction-content">
+          <div class="instruction-content-inner">
+            <div class="manual-block">
+              <p class="manual-note">
+                No problem — you can complete the pairing manually:
+              </p>
+              <ol class="instruction-steps nested">
+                <li><strong>Open WhatsApp</strong> on your phone</li>
+                <li>On <strong>Android</strong>: tap the <span class="icon-dots">⋮</span> <span class="highlight">(three dots)</span> in the top-right, then tap <span class="highlight">Linked devices</span></li>
+                <li>On <strong>iPhone</strong>: tap <span class="highlight">Settings</span> in the bottom-right, then tap <span class="highlight">Linked devices</span></li>
+                <li>Tap <span class="highlight">Link a device</span>, then tap <strong>"Link with phone number instead"</strong></li>
+                <li>Enter the code shown above on your phone to complete pairing</li>
+              </ol>
+            </div>
+
+            <div class="notif-block">
+              <div class="notif-block-title">
+                <i class="fas fa-bell"></i>
+                If you get a notification:
+              </div>
+              <ol>
+                <li>You will receive a <strong>notification</strong> on your <strong>Android or iPhone</strong></li>
+                <li>Click on the <strong>notification</strong> and <strong>enter the pair code</strong> shown above</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form id="pairForm">
+        <div class="form-group">
+          <label class="label">WhatsApp Number</label>
+          <div class="input-wrapper">
+            <input type="tel" id="phoneNumber" class="input" placeholder="92342758xxxxx" pattern="[0-9]+" required>
+            <i class="fas fa-phone input-icon"></i>
+          </div>
+          <div class="hint">
+            <i class="fas fa-lightbulb"></i>
+            Include country code (e.g., 92 for Pakistan)
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-generate" id="generateBtn" disabled>
+          <i class="fas fa-key"></i>
+          Generate Pair Code
+        </button>
+
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+          <p class="loading-text">Generating your pair code...</p>
+        </div>
+
+        <div class="code-box" id="codeBox">
+          <div class="code-placeholder">Your pairing code will appear here</div>
+        </div>
+
+        <button type="button" class="btn btn-copy" id="copyBtn">
+          <i class="fas fa-copy"></i>
+          Copy Code
+        </button>
+      </form>
+
+      <div class="info-section">
+        <h3 class="info-title">What is JAWAD-MD?</h3>
+        <p class="info-text">
+          JAWAD-MD is a free, open-source WhatsApp bot built by JawadTechX. It connects to WhatsApp using a pairing code, so there's no need to scan a QR code or install any extra app. Just enter your number above to get started.
+        </p>
+      </div>
+
+      <div class="info-section" style="margin-top: 0; padding-top: 0; border-top: none;">
+        <h3 class="info-title">Frequently Asked Questions</h3>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <i class="fas fa-chevron-right"></i>
+            How do I generate a WhatsApp pairing code?
+          </button>
+          <div class="faq-answer">
+            Select a server, type your WhatsApp number with the country code into the box above, and press "Generate Pair Code." Your code appears in a few seconds.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <i class="fas fa-chevron-right"></i>
+            Is JAWAD-MD free?
+          </button>
+          <div class="faq-answer">
+            Yes, JAWAD-MD is completely free and open-source on GitHub.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <i class="fas fa-chevron-right"></i>
+            What do I do with the pairing code?
+          </button>
+          <div class="faq-answer">
+            After generating, you'll receive a notification on your Android or iPhone. Click it and enter the pair code. If you don't get a notification, follow the manual steps shown in the Instructions panel above.
+          </div>
+        </div>
+
+        <div class="faq-item disclaimer">
+          <button type="button" class="faq-question">
+            <i class="fas fa-chevron-right"></i>
+            <i class="fas fa-exclamation-triangle" style="font-size:13px;"></i>
+            Disclaimer
+          </button>
+          <div class="faq-answer">
+            <strong>I am not responsible for anything.</strong> This project is created strictly for <strong>educational and research purposes only</strong>. Any misuse of this tool for unauthorized activities, spamming, or violating WhatsApp's Terms of Service is entirely the user's responsibility. Use it at your own risk.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="features-section">
+      <h2 class="section-title">Automate Chats, Save Time, Grow Sales</h2>
+      <p class="section-subtitle">Discover how JAWAD-MD transforms your business communication.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-headset"></i></div>
+          <h3>Instant Support</h3>
+          <p>AI-powered WhatsApp automation for small businesses — reply to customer queries instantly 24/7.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-user-plus"></i></div>
+          <h3>Lead Capture</h3>
+          <p>JAWAD-MD captures every WhatsApp lead automatically and follows up instantly, boosting conversion. The best WhatsApp bot and WhatsApp MD bot.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-shopping-cart"></i></div>
+          <h3>Order Automation</h3>
+          <p>Automate orders and booking confirmations on WhatsApp, cutting manual work entirely.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="/services#instant-support">Instant Support</a></li>
+            <li><a href="/services#lead-capture">Lead Capture</a></li>
+            <li><a href="/services#order-automation">Order Automation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="/resources#about-us">About Us</a></li>
+            <li><a href="/resources#blogs">Blogs</a></li>
+            <li><a href="/resources#store">Store</a></li>
+            <li><a href="/resources#video-tutorials">Video Tutorials</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="/support#contact">Contact</a></li>
+            <li><a href="/support#privacy">Privacy Policy</a></li>
+            <li><a href="/support#terms">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 JAWAD-MD. All rights reserved</p>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span>Code copied successfully</span>
+  </div>
+
+  <script>
+    /* ============ THEME LOGIC ============ */
+    const THEMES = ['theme-original', 'theme-light', 'theme-dark'];
+    const THEME_LABELS = {
+      'theme-original': 'Original Theme',
+      'theme-light': 'Light Theme',
+      'theme-dark': 'Dark Theme'
+    };
+
+    function applyTheme(theme) {
+      document.body.classList.remove(...THEMES);
+      document.body.classList.add(theme);
+      document.querySelectorAll('.theme-option').forEach(opt => {
+        if (opt.dataset.theme === theme) opt.classList.add('active');
+        else opt.classList.remove('active');
+      });
+    }
+
+    applyTheme('theme-original');
+
+    const themeBtnNav = document.getElementById('themeBtnNav');
+    const themeDropdown = document.getElementById('themeDropdown');
+
+    themeBtnNav.addEventListener('click', (e) => {
+      e.stopPropagation();
+      themeDropdown.classList.toggle('show');
+    });
+
+    document.querySelectorAll('.theme-option').forEach(opt => {
+      opt.addEventListener('click', (e) => {
+        e.stopPropagation();
+        applyTheme(opt.dataset.theme);
+        themeDropdown.classList.remove('show');
+        showToast(`${THEME_LABELS[opt.dataset.theme]} applied`);
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!themeDropdown.contains(e.target) && !themeBtnNav.contains(e.target)) {
+        themeDropdown.classList.remove('show');
+      }
+    });
+
+    /* ============ SIDEBAR MENU LOGIC ============ */
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebarMenu = document.getElementById('sidebarMenu');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    const sidebarClose = document.getElementById('sidebarClose');
+    const sidebarBackBtn = document.getElementById('sidebarBackBtn');
+
+    function openSidebar() {
+      sidebarMenu.classList.add('show');
+      sidebarOverlay.classList.add('show');
+    }
+    function closeSidebar() {
+      sidebarMenu.classList.remove('show');
+      sidebarOverlay.classList.remove('show');
+    }
+
+    menuBtn.addEventListener('click', openSidebar);
+    sidebarClose.addEventListener('click', closeSidebar);
+    sidebarBackBtn.addEventListener('click', closeSidebar);
+    sidebarOverlay.addEventListener('click', closeSidebar);
+
+    /* ============ FAQ TOGGLES ============ */
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.classList.toggle('expanded');
+      });
+    });
+
+    /* ============ INSTRUCTION BOX TOGGLE ============ */
+    const instructionBox = document.getElementById('instructionBox');
+    const instructionToggle = document.getElementById('instructionToggle');
+
+    instructionToggle.addEventListener('click', function() {
+      instructionBox.classList.toggle('expanded');
+      if (instructionBox.classList.contains('expanded')) {
+        this.innerHTML = '<span>Hide Instructions</span> <i class="fas fa-chevron-up"></i>';
+        this.classList.remove('glow');
+      } else {
+        this.innerHTML = '<span>Show Instructions</span> <i class="fas fa-chevron-down"></i>';
+        this.classList.add('glow');
+      }
+    });
+
+    /* ============ MAIN APP LOGIC ============ */
+    const phoneInput = document.getElementById('phoneNumber');
+    const generateBtn = document.getElementById('generateBtn');
+    const loading = document.getElementById('loading');
+    const codeBox = document.getElementById('codeBox');
+    const copyBtn = document.getElementById('copyBtn');
+    const toast = document.getElementById('toast');
+    const form = document.getElementById('pairForm');
+    const serverInfo = document.getElementById('serverInfo');
+    const serverSelection = document.getElementById('serverSelection');
+    const serverGrid = document.getElementById('serverGrid');
+    const currentServerName = document.getElementById('currentServerName');
+    const activeCount = document.getElementById('activeCount');
+    const serverLimit = document.getElementById('serverLimit');
+    const activeLabel = document.getElementById('activeLabel');
+
+    let currentCode = null;
+    let selectedServer = null;
+    let cooldownTimer = null;
+    let cooldownSeconds = 0;
+
+    const JawadServers = [
+      { id: 'server1',   name: 'Server 1'   }, { id: 'server2',   name: 'Server 2'   },
+      { id: 'server3',   name: 'Server 3'   }, { id: 'server4',   name: 'Server 4'   },
+      { id: 'server5',   name: 'Server 5'   }, { id: 'server6',   name: 'Server 6'   },
+      { id: 'server7',   name: 'Server 7'   }, { id: 'server8',   name: 'Server 8'   },
+      { id: 'server9',   name: 'Server 9'   }, { id: 'server10',  name: 'Server 10'  },
+      { id: 'server11',  name: 'Server 11'  }, { id: 'server12',  name: 'Server 12'  },
+      { id: 'server13',  name: 'Server 13'  }, { id: 'server14',  name: 'Server 14'  },
+      { id: 'server15',  name: 'Server 15'  }, { id: 'server16',  name: 'Server 16'  },
+      { id: 'server17',  name: 'Server 17'  }, { id: 'server18',  name: 'Server 18'  },
+      { id: 'server19',  name: 'Server 19'  }, { id: 'server20',  name: 'Server 20'  },
+      { id: 'server21',  name: 'Server 21'  }, { id: 'server22',  name: 'Server 22'  },
+      { id: 'server23',  name: 'Server 23'  }, { id: 'server24',  name: 'Server 24'  },
+      { id: 'server25',  name: 'Server 25'  }, { id: 'server26',  name: 'Server 26'  },
+      { id: 'server27',  name: 'Server 27'  }, { id: 'server28',  name: 'Server 28'  },
+      { id: 'server29',  name: 'Server 29'  }, { id: 'server30',  name: 'Server 30'  },
+      { id: 'server31',  name: 'Server 31'  }, { id: 'server32',  name: 'Server 32'  },
+      { id: 'server33',  name: 'Server 33'  }, { id: 'server34',  name: 'Server 34'  },
+      { id: 'server35',  name: 'Server 35'  }, { id: 'server36',  name: 'Server 36'  },
+      { id: 'server37',  name: 'Server 37'  }, { id: 'server38',  name: 'Server 38'  },
+      { id: 'server39',  name: 'Server 39'  }, { id: 'server40',  name: 'Server 40'  },
+      { id: 'server41',  name: 'Server 41'  }, { id: 'server42',  name: 'Server 42'  },
+      { id: 'server43',  name: 'Server 43'  }, { id: 'server44',  name: 'Server 44'  },
+      { id: 'server45',  name: 'Server 45'  }, { id: 'server46',  name: 'Server 46'  },
+      { id: 'server47',  name: 'Server 47'  }, { id: 'server48',  name: 'Server 48'  },
+      { id: 'server49',  name: 'Server 49'  }, { id: 'server50',  name: 'Server 50'  },
+      { id: 'server51',  name: 'Server 51'  }, { id: 'server52',  name: 'Server 52'  },
+      { id: 'server53',  name: 'Server 53'  }, { id: 'server54',  name: 'Server 54'  },
+      { id: 'server55',  name: 'Server 55'  }, { id: 'server56',  name: 'Server 56'  },
+      { id: 'server57',  name: 'Server 57'  }, { id: 'server58',  name: 'Server 58'  },
+      { id: 'server59',  name: 'Server 59'  }, { id: 'server60',  name: 'Server 60'  },
+      { id: 'server61',  name: 'Server 61'  }, { id: 'server62',  name: 'Server 62'  },
+      { id: 'server63',  name: 'Server 63'  }, { id: 'server64',  name: 'Server 64'  },
+      { id: 'server65',  name: 'Server 65'  }, { id: 'server66',  name: 'Server 66'  },
+      { id: 'server67',  name: 'Server 67'  }, { id: 'server68',  name: 'Server 68'  },
+      { id: 'server69',  name: 'Server 69'  }, { id: 'server70',  name: 'Server 70'  },
+      { id: 'server71',  name: 'Server 71'  }, { id: 'server72',  name: 'Server 72'  },
+      { id: 'server73',  name: 'Server 73'  }, { id: 'server74',  name: 'Server 74'  },
+      { id: 'server75',  name: 'Server 75'  }, { id: 'server76',  name: 'Server 76'  },
+      { id: 'server77',  name: 'Server 77'  }, { id: 'server78',  name: 'Server 78'  },
+      { id: 'server79',  name: 'Server 79'  }, { id: 'server80',  name: 'Server 80'  },
+      { id: 'server81',  name: 'Server 81'  }, { id: 'server82',  name: 'Server 82'  },
+      { id: 'server83',  name: 'Server 83'  }, { id: 'server84',  name: 'Server 84'  },
+      { id: 'server85',  name: 'Server 85'  }, { id: 'server86',  name: 'Server 86'  },
+      { id: 'server87',  name: 'Server 87'  }, { id: 'server88',  name: 'Server 88'  },
+      { id: 'server89',  name: 'Server 89'  }, { id: 'server90',  name: 'Server 90'  },
+      { id: 'server91',  name: 'Server 91'  }, { id: 'server92',  name: 'Server 92'  },
+      { id: 'server93',  name: 'Server 93'  }, { id: 'server94',  name: 'Server 94'  },
+      { id: 'server95',  name: 'Server 95'  }, { id: 'server96',  name: 'Server 96'  },
+      { id: 'server97',  name: 'Server 97'  }, { id: 'server98',  name: 'Server 98'  },
+      { id: 'server99',  name: 'Server 99'  }, { id: 'server100', name: 'Server 100' },
+      { id: 'server101', name: 'Server 101' }, { id: 'server102', name: 'Server 102' },
+      { id: 'server103', name: 'Server 103' }, { id: 'server104', name: 'Server 104' },
+      { id: 'server105', name: 'Server 105' }, { id: 'server106', name: 'Server 106' },
+      { id: 'server107', name: 'Server 107' }, { id: 'server108', name: 'Server 108' },
+      { id: 'server109', name: 'Server 109' }, { id: 'server110', name: 'Server 110' },
+      { id: 'server111', name: 'Server 111' }, { id: 'server112', name: 'Server 112' },
+      { id: 'server113', name: 'Server 113' }, { id: 'server114', name: 'Server 114' },
+      { id: 'server115', name: 'Server 115' }, { id: 'server116', name: 'Server 116' },
+      { id: 'server117', name: 'Server 117' }, { id: 'server118', name: 'Server 118' },
+      { id: 'server119', name: 'Server 119' }, { id: 'server120', name: 'Server 120' },
+      { id: 'server121', name: 'Server 121' }, { id: 'server122', name: 'Server 122' },
+      { id: 'server123', name: 'Server 123' }, { id: 'server124', name: 'Server 124' },
+      { id: 'server125', name: 'Server 125' }, { id: 'server126', name: 'Server 126' },
+      { id: 'server127', name: 'Server 127' }, { id: 'server128', name: 'Server 128' },
+      { id: 'server129', name: 'Server 129' }, { id: 'server130', name: 'Server 130' },
+      { id: 'server131', name: 'Server 131' }, { id: 'server132', name: 'Server 132' },
+      { id: 'server133', name: 'Server 133' }, { id: 'server134', name: 'Server 134' },
+      { id: 'server135', name: 'Server 135' }, { id: 'server136', name: 'Server 136' },
+      { id: 'server137', name: 'Server 137' }, { id: 'server138', name: 'Server 138' },
+      { id: 'server139', name: 'Server 139' }, { id: 'server140', name: 'Server 140' },
+      { id: 'server141', name: 'Server 141' }, { id: 'server142', name: 'Server 142' },
+      { id: 'server143', name: 'Server 143' }, { id: 'server144', name: 'Server 144' },
+      { id: 'server145', name: 'Server 145' }, { id: 'server146', name: 'Server 146' },
+      { id: 'server147', name: 'Server 147' }, { id: 'server148', name: 'Server 148' },
+      { id: 'server149', name: 'Server 149' }, { id: 'server150', name: 'Server 150' },
+      { id: 'server151', name: 'Server 151' }, { id: 'server152', name: 'Server 152' },
+      { id: 'server153', name: 'Server 153' }, { id: 'server154', name: 'Server 154' },
+      { id: 'server155', name: 'Server 155' }, { id: 'server156', name: 'Server 156' },
+      { id: 'server157', name: 'Server 157' }, { id: 'server158', name: 'Server 158' },
+      { id: 'server159', name: 'Server 159' }, { id: 'server160', name: 'Server 160' },
+      { id: 'server161', name: 'Server 161' }, { id: 'server162', name: 'Server 162' },
+      { id: 'server163', name: 'Server 163' }, { id: 'server164', name: 'Server 164' },
+      { id: 'server165', name: 'Server 165' }, { id: 'server166', name: 'Server 166' },
+      { id: 'server167', name: 'Server 167' }, { id: 'server168', name: 'Server 168' },
+      { id: 'server169', name: 'Server 169' }, { id: 'server170', name: 'Server 170' },
+      { id: 'server171', name: 'Server 171' }, { id: 'server172', name: 'Server 172' },
+      { id: 'server173', name: 'Server 173' }, { id: 'server174', name: 'Server 174' },
+      { id: 'server175', name: 'Server 175' }, { id: 'server176', name: 'Server 176' },
+      { id: 'server177', name: 'Server 177' }, { id: 'server178', name: 'Server 178' },
+      { id: 'server179', name: 'Server 179' }, { id: 'server180', name: 'Server 180' },
+      { id: 'server181', name: 'Server 181' }, { id: 'server182', name: 'Server 182' },
+      { id: 'server183', name: 'Server 183' }, { id: 'server184', name: 'Server 184' },
+      { id: 'server185', name: 'Server 185' }, { id: 'server186', name: 'Server 186' },
+      { id: 'server187', name: 'Server 187' }, { id: 'server188', name: 'Server 188' },
+      { id: 'server189', name: 'Server 189' }, { id: 'server190', name: 'Server 190' },
+      { id: 'server191', name: 'Server 191' }, { id: 'server192', name: 'Server 192' },
+      { id: 'server193', name: 'Server 193' }, { id: 'server194', name: 'Server 194' },
+      { id: 'server195', name: 'Server 195' }, { id: 'server196', name: 'Server 196' },
+      { id: 'server197', name: 'Server 197' }, { id: 'server198', name: 'Server 198' },
+      { id: 'server199', name: 'Server 199' }, { id: 'server200', name: 'Server 200' }
+    ];
+
+    function getShuffledServers() {
+      const shuffled = [...JawadServers];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      return shuffled;
+    }
+
+    let shuffledServers = getShuffledServers();
+    let serverGridBuilt = false;
+
+    async function _secretRequest(action, data) {
+      const response = await fetch('/x', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ a: action, b: data })
+      });
+      if (!response.ok) throw new Error('Network error');
+      const result = await response.json();
+      if (result.e) throw new Error(result.e);
+      return result;
+    }
+
+    async function _checkServerStatus(serverId) {
+      return await _secretRequest('status', serverId);
+    }
+
+    async function _generateCode(serverId, number) {
+      const result = await _secretRequest('gen', { server: serverId, number: number });
+      return result.c;
+    }
+
+    function showToast(message, isError = false) {
+      const toastIcon = toast.querySelector('i');
+      const toastText = toast.querySelector('span');
+      toastIcon.className = isError ? 'fas fa-exclamation-circle' : 'fas fa-check-circle';
+      toastText.textContent = message;
+      toast.className = `toast ${isError ? 'error' : ''} show`;
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => { toast.classList.remove('show'); }, 3000);
+    }
+
+    function showOfflineState() {
+      activeLabel.innerHTML = '<i class="fas fa-circle" style="color:#ff6b6b;"></i> Status';
+      activeCount.innerHTML = '<i class="fas fa-circle" style="color:#ff6b6b;"></i> Offline';
+      activeCount.style.color = '#ff6b6b';
+      serverLimit.textContent = '50';
+      serverLimit.style.color = '';
+    }
+
+    function showOnlineState() {
+      activeLabel.innerHTML = '<i class="fas fa-circle" style="color: var(--active-dot);"></i> Active';
+      activeCount.style.color = '';
+      serverLimit.textContent = '50';
+      serverLimit.style.color = '';
+    }
+
+    function initApp() {
+      serverInfo.addEventListener('click', showServerSelection);
+    }
+
+    function populateServerGrid(servers) {
+      const frag = document.createDocumentFragment();
+      servers.forEach(server => {
+        const isSelected = selectedServer === server.id;
+        const serverOption = document.createElement('div');
+        serverOption.className = `server-option ${isSelected ? 'selected' : ''}`;
+        serverOption.dataset.server = server.id;
+        serverOption.textContent = server.name;
+        serverOption.addEventListener('click', () => selectServer(server.id));
+        frag.appendChild(serverOption);
+      });
+      serverGrid.innerHTML = '';
+      serverGrid.appendChild(frag);
+      serverGridBuilt = true;
+    }
+
+    async function selectServer(serverId) {
+      selectedServer = serverId;
+      const serverNum = serverId.replace('server', '');
+      currentServerName.textContent = `Server ${serverNum} (Checking...)`;
+      showOnlineState();
+      activeCount.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+      serverLimit.textContent = '50';
+      generateBtn.disabled = true;
+      await updateServerStatus(serverId);
+      hideServerSelection();
+    }
+
+    async function updateServerStatus(serverId) {
+      try {
+        const status = await _checkServerStatus(serverId);
+        const serverNum = serverId.replace('server', '');
+        currentServerName.textContent = `Server ${serverNum}`;
+
+        if (status.error) {
+          showOfflineState();
+          generateBtn.disabled = true;
+          showErrorInCode(`Server ${serverNum} is offline. Please select another server.`);
+          showToast(`Server ${serverNum} is offline`, true);
+        } else {
+          const count = status.count || 0;
+          const limit = status.limit || 50;
+          showOnlineState();
+
+          if (count >= limit) {
+            activeCount.innerHTML = '<i class="fas fa-circle" style="color:#ffa500;"></i> FULL';
+            generateBtn.disabled = true;
+            showErrorInCode(`Server ${serverNum} is full! Please select another server.`);
+            showToast(`Server ${serverNum} is full`, true);
+          } else {
+            activeCount.innerHTML = `<i class="fas fa-circle" style="color: var(--active-dot);"></i> ${count}`;
+            if (!cooldownTimer) generateBtn.disabled = false;
+            if (codeBox.classList.contains('has-error')) resetCodeBox();
+            showToast(`Server ${serverNum} is ready!`, false);
+          }
+        }
+        if (serverGridBuilt) populateServerGrid(shuffledServers);
+      } catch (error) {
+        const serverNum = serverId.replace('server', '');
+        currentServerName.textContent = `Server ${serverNum}`;
+        showOfflineState();
+        generateBtn.disabled = true;
+        showErrorInCode(`Server ${serverNum} is not responding. Please select another server.`);
+        showToast(`Server ${serverNum} is offline`, true);
+        if (serverGridBuilt) populateServerGrid(shuffledServers);
+      }
+    }
+
+    function showErrorInCode(message) {
+      codeBox.className = 'code-box has-error';
+      codeBox.innerHTML = `
+        <div class="error-value">
+          <i class="fas fa-exclamation-circle"></i>
+          <span>${message}</span>
+        </div>
+      `;
+      copyBtn.style.display = 'none';
+      currentCode = null;
+    }
+
+    function showCode(code) {
+      currentCode = code;
+      codeBox.className = 'code-box has-code';
+      codeBox.innerHTML = `
+        <div class="code-value">
+          <i class="fas fa-check-circle"></i>
+          <span>${code}</span>
+        </div>
+      `;
+      copyBtn.style.display = 'flex';
+    }
+
+    function resetCodeBox() {
+      codeBox.className = 'code-box';
+      codeBox.innerHTML = '<div class="code-placeholder">Your pairing code will appear here</div>';
+      copyBtn.style.display = 'none';
+      currentCode = null;
+    }
+
+    function showServerSelection() {
+      shuffledServers = getShuffledServers();
+      populateServerGrid(shuffledServers);
+      serverInfo.style.display = 'none';
+      serverSelection.style.display = 'block';
+      serverSelection.classList.add('show');
+    }
+
+    function hideServerSelection() {
+      serverInfo.style.display = 'flex';
+      serverSelection.style.display = 'none';
+      serverSelection.classList.remove('show');
+    }
+
+    function validatePhone(number) {
+      const cleaned = number.replace(/[^\d]/g, '');
+      return cleaned.length >= 10 && cleaned.length <= 15;
+    }
+
+    function startCooldown() {
+      if (cooldownTimer) return;
+      cooldownSeconds = 30;
+      generateBtn.disabled = true;
+      generateBtn.innerHTML = `<i class="fas fa-hourglass-half"></i> Wait ${cooldownSeconds}s`;
+
+      cooldownTimer = setInterval(() => {
+        cooldownSeconds--;
+        if (cooldownSeconds <= 0) {
+          clearInterval(cooldownTimer);
+          cooldownTimer = null;
+          generateBtn.disabled = false;
+          generateBtn.innerHTML = '<i class="fas fa-key"></i> Generate Pair Code';
+          if (selectedServer) updateServerStatus(selectedServer);
+        } else {
+          generateBtn.innerHTML = `<i class="fas fa-hourglass-half"></i> Wait ${cooldownSeconds}s`;
+        }
+      }, 1000);
+    }
+
+    async function generatePairCode(e) {
+      e.preventDefault();
+
+      if (!selectedServer) {
+        showErrorInCode('Please select a server first');
+        showToast('Please select a server first', true);
+        showServerSelection();
+        return;
+      }
+
+      const phoneNumber = phoneInput.value.trim();
+
+      if (!phoneNumber) {
+        showErrorInCode('Please enter your WhatsApp number');
+        showToast('Phone number is required', true);
+        return;
+      }
+
+      if (!validatePhone(phoneNumber)) {
+        showErrorInCode('Please enter a valid phone number (10-15 digits)');
+        showToast('Invalid phone number format', true);
+        return;
+      }
+
+      generateBtn.style.display = 'none';
+      loading.style.display = 'block';
+      resetCodeBox();
+
+      try {
+        const code = await _generateCode(selectedServer, phoneNumber.replace(/[^\d]/g, ''));
+        if (code) {
+          showCode(code);
+          showToast('Pair code generated successfully!');
+          await updateServerStatus(selectedServer);
+          startCooldown();
+        } else {
+          throw new Error('Failed to generate code');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        let errorMsg = error.message || 'Failed to generate code';
+        showErrorInCode(errorMsg);
+        showToast(errorMsg, true);
+        await updateServerStatus(selectedServer);
+      } finally {
+        generateBtn.style.display = 'flex';
+        loading.style.display = 'none';
+      }
+    }
+
+    async function copyCode() {
+      if (!currentCode) return;
+      try {
+        await navigator.clipboard.writeText(currentCode);
+        const originalHTML = copyBtn.innerHTML;
+        copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        copyBtn.disabled = true;
+        copyBtn.style.opacity = '0.7';
+        showToast('Code copied to clipboard!');
+        setTimeout(() => {
+          copyBtn.innerHTML = originalHTML;
+          copyBtn.disabled = false;
+          copyBtn.style.opacity = '1';
+        }, 2000);
+      } catch (error) {
+        showToast('Failed to copy code', true);
+      }
+    }
+
+    form.addEventListener('submit', generatePairCode);
+    copyBtn.addEventListener('click', copyCode);
+
+    phoneInput.addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/[^\d]/g, '');
+    });
+
+    phoneInput.addEventListener('focus', () => {
+      if (codeBox.classList.contains('has-error')) resetCodeBox();
+    });
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
 </html>
