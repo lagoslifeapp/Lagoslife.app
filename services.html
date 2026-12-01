@@ -1,135 +1,491 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="shortcut icon" href="https://img.utdstc.com/icon/93e/787/93e787a720561ad6961d344fca738e7ddf93851e013cbf240eefb04c12ce6f22:200" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CPM Tool - Login</title>
-    <style>
-        * {margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;user-select:none;}
-        body {
-            height:100vh;display:flex;justify-content:center;align-items:center;
-            background:#222;color:#fff;
-        }
-        .log_box {display:flex;flex-direction:column;gap:10px;align-items:center;width:100%;max-width:350px;}
-        form {
-            background:#2227;width:100%;padding:25px 20px;border:1px solid #333;border-radius:8px;
-            display:flex;flex-direction:column;gap:15px;text-align:center;
-        }
-        input {
-            color:#ccc;padding:8px 12px;background:transparent;border-radius:8px;border:1px solid #555;
-            outline:none;
-        }
-        input:focus {border-color:dodgerblue;}
-        button {
-            padding:8px;font-size:15px;border-radius:8px;background:dodgerblue;border:none;color:#fff;
-            cursor:pointer;transition:.3s;
-        }
-        button:hover {background:#005ab5;}
-        .alert {
-            background:#2227;padding:10px;color:#ff1900c1;font-size:small;
-            border:1px solid #ff190025;border-radius:8px;width:100%;text-align:center;
-        }
-        .info {
-            display:none;width:100%;height:45px;justify-content:center;align-items:center;
-            border:1px solid #333;border-radius:8px;
-        }
-        .info.success {display:flex;background:#00ff1e32;color:#06db1f;}
-        .info.danger {display:flex;background:#ff000032;color:#db0606;}
-        .support_link {
-            position:absolute;bottom:20px;color:#777;text-decoration:none;transition:.3s;
-        }
-        .support_link:hover {color:dodgerblue;}
-        .showPassLabel {
-            color:#777;position:absolute;right:50px;margin-top:127px;cursor:pointer;
-        }
-        .showPassLabel * {position:absolute;opacity:0;}
-        .showPassLabel span:nth-child(2){opacity:1;}
-        .showPassLabel input:checked~span:nth-child(2){opacity:0;}
-        .showPassLabel input:checked~span:nth-child(3){opacity:1;}
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPMTool - Services</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #0d0d0f;
+      color: #ffffff;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 460px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 40px;
+    }
+
+    /* Top Header */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 4px;
+    }
+
+    .brand-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #1b1b1f;
+      border: 1px solid #2b2b30;
+      color: #aaa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Cards */
+    .card {
+      background: #151518;
+      border: 1px solid #242429;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .account-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .account-header h2 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .logout-btn {
+      background: #e11d2a;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: #e5e5ea;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      word-break: break-all;
+    }
+
+    .info-row i {
+      width: 18px;
+      color: #d4d4d8;
+      text-align: center;
+    }
+
+    .divider {
+      height: 1px;
+      background: #25252b;
+      margin: 14px 0;
+    }
+
+    /* Service Cards */
+    .service-card h3 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .service-card p {
+      font-size: 13px;
+      color: #a1a1aa;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px 14px;
+      background: #0d74e7;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #095ec0;
+    }
+
+    /* Inline Action Box (like King Rank / Change Email / Change Password) */
+    .action-panel {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #26262d;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .action-panel.active {
+      display: flex;
+    }
+
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .panel-close {
+      background: none;
+      border: none;
+      color: #888;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .panel-input {
+      width: 100%;
+      padding: 10px 12px;
+      background: #0f0f12;
+      border: 1px solid #2b2b33;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .panel-input:focus {
+      border-color: #0d74e7;
+    }
+
+    .confirm-wrap {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-confirm {
+      background: #0d74e7;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Toast Alert */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #e11d2a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      z-index: 999;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.show {
+      display: flex;
+    }
+
+    /* Loading Overlay */
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 998;
+      font-size: 28px;
+      font-weight: 500;
+      color: #e5e5ea;
+    }
+
+    .loading-overlay.show {
+      display: flex;
+    }
+
+    .footer-support {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .footer-support a {
+      color: #71717a;
+      text-decoration: none;
+      font-size: 14px;
+    }
+  </style>
 </head>
 <body>
+  <div id="toast" class="toast">
+    <i class="fa-solid fa-xmark"></i>
+    <span id="toastText">Error. Please, try again.</span>
+  </div>
 
-<div class="log_box">
-    <div id="message" class="info"></div>
-    <div class="alert"><h3>Please logout from the game first!</h3></div>
+  <div id="loadingOverlay" class="loading-overlay">Loading...</div>
 
-    <form id="loginForm" style="position:relative;">
-        <h1>CPM1 - Login</h1>
-        <input type="email" id="email" placeholder="CPM Email" required>
-        <input type="password" id="password" placeholder="CPM Password" required>
-        <label for="showPassCheckbox" class="showPassLabel">
-            <input type="checkbox" id="showPassCheckbox">
-            <span class="fa fa-eye"></span>
-            <span class="fas fa-eye-slash"></span>
-        </label>
-        <button type="submit">Log in</button>
-    </form>
-</div>
+  <div class="container">
+    <div class="top-header">
+      <div class="brand-title">CPMTool</div>
+      <button class="close-btn" id="closeBtn" title="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
 
-<a href="https://t.me/abdulazizruziboev" class="support_link">Support</a>
+    <!-- Account Info Card -->
+    <div class="card">
+      <div class="account-header">
+        <h2>Account Info</h2>
+        <button class="logout-btn" id="logoutBtn">
+          Logout <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
 
-<script>
-    const API_KEY = "AIzaSyAe_aOVT1gSfmHKBrorFvX4fRwN5nODXVA";
-    const FIREBASE_LOGIN_URL = `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${API_KEY}`;
+      <div class="info-list">
+        <div class="info-row"><i class="fa-solid fa-user"></i><span id="accName">Name - Unknown</span></div>
+        <div class="info-row"><i class="fa-solid fa-id-card"></i><span id="accPlayerId">PlayerID - Unknown</span></div>
+        <div class="info-row"><i class="fa-solid fa-money-bill-wave"></i><span id="accMoney">Money - Unknown</span></div>
+        <div class="info-row"><i class="fa-solid fa-coins"></i><span id="accCoin">Coin - Unknown</span></div>
+        <div class="info-row"><i class="fa-solid fa-car"></i><span id="accCars">Cars - Unknown</span></div>
 
-    const emailInput = document.getElementById("email");
-    const passwordInput = document.getElementById("password");
-    const showPassCheckbox = document.getElementById("showPassCheckbox");
-    const messageDiv = document.getElementById("message");
+        <div class="divider"></div>
 
-    // parolni ko‘rsatish
-    showPassCheckbox.addEventListener("change", () => {
-        passwordInput.type = showPassCheckbox.checked ? "text" : "password";
-    });
+        <div class="info-row"><i class="fa-solid fa-at"></i><span id="accEmail">- Unknown</span></div>
+        <div class="info-row"><i class="fa-solid fa-lock"></i><span id="accPass">- Unknown</span></div>
+        <div class="info-row"><i class="fa-solid fa-user-plus"></i><span id="accDate">- Unknown</span></div>
+        <div class="info-row"><i class="fa-solid fa-user-check"></i><span id="accVerified">- No</span></div>
+      </div>
+    </div>
 
-    function showMessage(msg, type = "info") {
-        messageDiv.textContent = msg;
-        messageDiv.className = `info ${type}`;
-        messageDiv.style.display = "flex";
-        setTimeout(() => { messageDiv.style.display = "none"; }, 3000);
+    <!-- King Rank -->
+    <div class="card service-card">
+      <h3>King Rank</h3>
+      <p>Achieve KING RANK in 1 minute</p>
+      <button class="btn-primary" data-panel="panel-king">Use service</button>
+
+      <div id="panel-king" class="action-panel">
+        <div class="panel-top">
+          <span>King Rank</span>
+          <button class="panel-close" data-close="panel-king">&times;</button>
+        </div>
+        <p style="margin-bottom:4px;">Do you really want to use this service?</p>
+        <div class="confirm-wrap">
+          <button class="btn-confirm" onclick="runService('king_rank')">I am confirmed</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Change Email -->
+    <div class="card service-card">
+      <h3>Change Email</h3>
+      <p>Change email in 1 minute</p>
+      <button class="btn-primary" data-panel="panel-email">Use service</button>
+
+      <div id="panel-email" class="action-panel">
+        <div class="panel-top">
+          <span>Change Email</span>
+          <button class="panel-close" data-close="panel-email">&times;</button>
+        </div>
+        <input type="email" id="currentEmailInput" class="panel-input" placeholder="Current Email">
+        <input type="email" id="newEmailInput" class="panel-input" placeholder="New Email">
+        <div class="confirm-wrap">
+          <button class="btn-confirm" onclick="runService('change_email')">I am confirmed</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Change Password -->
+    <div class="card service-card">
+      <h3>Change Password</h3>
+      <p>Change password in 1 minute</p>
+      <button class="btn-primary" data-panel="panel-password">Use service</button>
+
+      <div id="panel-password" class="action-panel">
+        <div class="panel-top">
+          <span>Change Password</span>
+          <button class="panel-close" data-close="panel-password">&times;</button>
+        </div>
+        <input type="password" id="currentPassInput" class="panel-input" placeholder="Current Password">
+        <input type="password" id="newPassInput" class="panel-input" placeholder="New Password">
+        <div class="confirm-wrap">
+          <button class="btn-confirm" onclick="runService('change_password')">I am confirmed</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create New Account -->
+    <div class="card service-card">
+      <h3>Create New Account</h3>
+      <p>Create new account in 1 minute</p>
+      <button class="btn-primary" onclick="runService('create_account')">Use service</button>
+    </div>
+
+    <!-- Delete Current Account -->
+    <div class="card service-card">
+      <h3>Delete Current Account</h3>
+      <p>Delete current account in 1 click</p>
+      <button class="btn-primary" onclick="runService('delete_account')">Use service</button>
+    </div>
+
+    <div class="footer-support">
+      <a href="https://t.me/abdulazizruziboev">Support</a>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE_URL = ""; // Replace with your backend API URL if you have one
+
+    const token = localStorage.getItem("token");
+    const email = localStorage.getItem("email");
+    const password = localStorage.getItem("password");
+
+    if (!token) {
+      window.location.href = "index.html";
     }
 
-    function validateEmail(email) {
-        return /^[\w\.-]+@[\w\.-]+\.\w+$/.test(email);
+    document.getElementById("accEmail").textContent = `- ${email || "Unknown"}`;
+    document.getElementById("accPass").textContent = `- ${password || "Hidden"}`;
+    document.getElementById("accDate").textContent = `- ${new Date().toLocaleString()}`;
+
+    function showToast(msg = "Error. Please, try again.") {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastText").textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3000);
     }
 
-    document.getElementById("loginForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const email = emailInput.value.trim();
-        const password = passwordInput.value;
+    function setLoading(isLoading) {
+      document.getElementById("loadingOverlay").classList.toggle("show", isLoading);
+    }
 
-        if (!validateEmail(email)) {
-            showMessage("❌ Invalid email format!", "danger");
-            return;
-        }
+    async function loadAccountInfo() {
+      if (!API_BASE_URL) {
+        // Without a backend API, show Error state like in the video
+        document.getElementById("accName").textContent = "Name - Error";
+        document.getElementById("accPlayerId").textContent = "PlayerID - Error";
+        document.getElementById("accMoney").textContent = "Money - Error";
+        document.getElementById("accCoin").textContent = "Coin - Error";
+        document.getElementById("accCars").textContent = "Cars - Error";
+        showToast("Error. Please, try again.");
+        return;
+      }
 
-        try {
-            const res = await fetch(FIREBASE_LOGIN_URL, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email, password, returnSecureToken: true })
-            });
+      try {
+        const res = await fetch(`${API_BASE_URL}/account`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || "Error");
 
-            const data = await res.json();
-            if (res.ok && data.idToken) {
-                localStorage.setItem("token", data.idToken);
-                localStorage.setItem("email", email);
-                localStorage.setItem("password", password);
-                showMessage("Successfully logged in!", "success");
-                setTimeout(() => {
-                    window.location.href = "services.html";
-                }, 1000);
-            } else {
-                showMessage(`${data.error?.message || "Unknown error"}`, "danger");
-            }
-        } catch (err) {
-            showMessage("Failed to connect to server!", "danger");
-        }
+        document.getElementById("accName").textContent = `Name - ${data.name ?? "Unknown"}`;
+        document.getElementById("accPlayerId").textContent = `PlayerID - ${data.playerId ?? "Unknown"}`;
+        document.getElementById("accMoney").textContent = `Money - ${data.money ?? "Unknown"}`;
+        document.getElementById("accCoin").textContent = `Coin - ${data.coin ?? "Unknown"}`;
+        document.getElementById("accCars").textContent = `Cars - ${data.cars ?? "Unknown"}`;
+      } catch (err) {
+        document.getElementById("accName").textContent = "Name - Error";
+        document.getElementById("accPlayerId").textContent = "PlayerID - Error";
+        document.getElementById("accMoney").textContent = "Money - Error";
+        document.getElementById("accCoin").textContent = "Coin - Error";
+        document.getElementById("accCars").textContent = "Cars - Error";
+        showToast("Error. Please, try again.");
+      }
+    }
+
+    async function runService(action) {
+      setLoading(true);
+      await new Promise((r) => setTimeout(r, 900));
+      setLoading(false);
+
+      if (!API_BASE_URL) {
+        showToast("An error occurred!");
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/service/${action}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`
+          }
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || "Error");
+      } catch (err) {
+        showToast("An error occurred!");
+      }
+    }
+
+    document.querySelectorAll("[data-panel]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const panel = document.getElementById(btn.dataset.panel);
+        panel.classList.toggle("active");
+      });
     });
-</script>
+
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById(btn.dataset.close).classList.remove("active");
+      });
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("token");
+      localStorage.removeItem("email");
+      localStorage.removeItem("password");
+      window.location.href = "index.html";
+    });
+
+    document.getElementById("closeBtn").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    loadAccountInfo();
+  </script>
 </body>
 </html>
