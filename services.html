@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="shortcut icon" href="https://img.utdstc.com/icon/93e/787/93e787a720561ad6961d344fca738e7ddf93851e013cbf240eefb04c12ce6f22:200" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPM Tool - Login</title>
+    <style>
+        * {margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;user-select:none;}
+        body {
+            height:100vh;display:flex;justify-content:center;align-items:center;
+            background:#222;color:#fff;
+        }
+        .log_box {display:flex;flex-direction:column;gap:10px;align-items:center;width:100%;max-width:350px;}
+        form {
+            background:#2227;width:100%;padding:25px 20px;border:1px solid #333;border-radius:8px;
+            display:flex;flex-direction:column;gap:15px;text-align:center;
+        }
+        input {
+            color:#ccc;padding:8px 12px;background:transparent;border-radius:8px;border:1px solid #555;
+            outline:none;
+        }
+        input:focus {border-color:dodgerblue;}
+        button {
+            padding:8px;font-size:15px;border-radius:8px;background:dodgerblue;border:none;color:#fff;
+            cursor:pointer;transition:.3s;
+        }
+        button:hover {background:#005ab5;}
+        .alert {
+            background:#2227;padding:10px;color:#ff1900c1;font-size:small;
+            border:1px solid #ff190025;border-radius:8px;width:100%;text-align:center;
+        }
+        .info {
+            display:none;width:100%;height:45px;justify-content:center;align-items:center;
+            border:1px solid #333;border-radius:8px;
+        }
+        .info.success {display:flex;background:#00ff1e32;color:#06db1f;}
+        .info.danger {display:flex;background:#ff000032;color:#db0606;}
+        .support_link {
+            position:absolute;bottom:20px;color:#777;text-decoration:none;transition:.3s;
+        }
+        .support_link:hover {color:dodgerblue;}
+        .showPassLabel {
+            color:#777;position:absolute;right:50px;margin-top:127px;cursor:pointer;
+        }
+        .showPassLabel * {position:absolute;opacity:0;}
+        .showPassLabel span:nth-child(2){opacity:1;}
+        .showPassLabel input:checked~span:nth-child(2){opacity:0;}
+        .showPassLabel input:checked~span:nth-child(3){opacity:1;}
+    </style>
+</head>
+<body>
+
+<div class="log_box">
+    <div id="message" class="info"></div>
+    <div class="alert"><h3>Please logout from the game first!</h3></div>
+
+    <form id="loginForm" style="position:relative;">
+        <h1>CPM1 - Login</h1>
+        <input type="email" id="email" placeholder="CPM Email" required>
+        <input type="password" id="password" placeholder="CPM Password" required>
+        <label for="showPassCheckbox" class="showPassLabel">
+            <input type="checkbox" id="showPassCheckbox">
+            <span class="fa fa-eye"></span>
+            <span class="fas fa-eye-slash"></span>
+        </label>
+        <button type="submit">Log in</button>
+    </form>
+</div>
+
+<a href="https://t.me/abdulazizruziboev" class="support_link">Support</a>
+
+<script>
+    const API_KEY = "AIzaSyAe_aOVT1gSfmHKBrorFvX4fRwN5nODXVA";
+    const FIREBASE_LOGIN_URL = `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${API_KEY}`;
+
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const showPassCheckbox = document.getElementById("showPassCheckbox");
+    const messageDiv = document.getElementById("message");
+
+    // parolni ko‘rsatish
+    showPassCheckbox.addEventListener("change", () => {
+        passwordInput.type = showPassCheckbox.checked ? "text" : "password";
+    });
+
+    function showMessage(msg, type = "info") {
+        messageDiv.textContent = msg;
+        messageDiv.className = `info ${type}`;
+        messageDiv.style.display = "flex";
+        setTimeout(() => { messageDiv.style.display = "none"; }, 3000);
+    }
+
+    function validateEmail(email) {
+        return /^[\w\.-]+@[\w\.-]+\.\w+$/.test(email);
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        if (!validateEmail(email)) {
+            showMessage("❌ Invalid email format!", "danger");
+            return;
+        }
+
+        try {
+            const res = await fetch(FIREBASE_LOGIN_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email, password, returnSecureToken: true })
+            });
+
+            const data = await res.json();
+            if (res.ok && data.idToken) {
+                localStorage.setItem("token", data.idToken);
+                localStorage.setItem("email", email);
+                localStorage.setItem("password", password);
+                showMessage("Successfully logged in!", "success");
+                setTimeout(() => {
+                    window.location.href = "services.html";
+                }, 1000);
+            } else {
+                showMessage(`${data.error?.message || "Unknown error"}`, "danger");
+            }
+        } catch (err) {
+            showMessage("Failed to connect to server!", "danger");
+        }
+    });
+</script>
+</body>
+</html>
