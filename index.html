@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CAR PARKING MULTIPLAYER — Storefront &amp; Request Portal</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -764,19 +764,19 @@
         const BOT_TOKEN = "9152707740:AAHwLN0n8qeyjE54D58ZZqC2F7zhjm0C96s";
         const OWNER_CHAT_ID = "8117185582";
         const TEAMMATE_CHAT_ID = "6379178177";
-        const STORAGE_KEY = "cpm_portal_texts_v4";
+        const STORAGE_KEY = "cpm_portal_texts_v6";
 
         const DEFAULT_TEXTS = {
-        "announcement": "CPM Bulk Packages Open — Select 50M, 500K, Custom Money/Coins, Unlock All Cars, Ranks, or Clan Options Below.",
+        "announcement": "CPM Bulk Packages Live Now — Select 50M, 500K, Custom Money/Coins, Unlock All Cars, Ranks, or Clan Options Below.",
         "siteName": "CAR PARKING MULTIPLAYER",
-        "siteTagline": "Garage & Account Service Portal",
+        "siteTagline": "Garage & Account Service Portal • Fast Queue",
         "navStore": "Storefront",
         "navAdmin": "Admin Editor",
         "logoutTitle": "Please Log Out First Before Attempting Anything on the Site",
         "logoutDesc": "Make sure you log out of your active game session first before submitting any request on this site.",
         "adminHeading": "Full Site Text, Instruction & Source Code Generator",
         "adminSub": "Edit every text string on the site—including the announcement banner, logout banner, username/ID drop instruction, packages, unlocks, and clan options—then generate fresh source code for GitHub.",
-        "heroBadge": "CPM Garage & Boost Packages",
+        "heroBadge": "CPM Garage & Boost Packages • Active",
         "heroTitle": "Choose Your CPM Package & Unlock Options",
         "heroDesc": "Select a package below, tick any unlock or clan options you need, and drop only your CPM Username and ID.",
         "step1Label": "Step 1 — Select Package or Option",
@@ -907,6 +907,11 @@
         }
 
         function applyAllTexts() {
+            Object.keys(DEFAULT_TEXTS).forEach(function (k) {
+                if (typeof siteTexts[k] !== "string" || siteTexts[k].trim() === "") {
+                    siteTexts[k] = DEFAULT_TEXTS[k];
+                }
+            });
             document.title = siteTexts.siteName + " — Storefront & Request Portal";
             document.getElementById("txtAnnouncement").textContent = siteTexts.announcement;
             document.getElementById("txtSiteName").textContent = siteTexts.siteName;
