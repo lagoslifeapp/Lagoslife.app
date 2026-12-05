@@ -1,135 +1,1031 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="shortcut icon" href="https://img.utdstc.com/icon/93e/787/93e787a720561ad6961d344fca738e7ddf93851e013cbf240eefb04c12ce6f22:200" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CPM Tool - Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CAR PARKING MULTIPLAYER — Storefront &amp; Request Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        * {margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;user-select:none;}
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap');
+
+        :root {
+            --bg-canvas: #09090d;
+            --bg-surface: #12121a;
+            --bg-surface-2: #191924;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-accent: rgba(255, 46, 147, 0.45);
+            --neon-pink: #ff2e93;
+            --neon-cyan: #00e5ff;
+            --neon-amber: #ffb800;
+            --text-main: #f5f5fa;
+            --text-muted: #9898b0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            height:100vh;display:flex;justify-content:center;align-items:center;
-            background:#222;color:#fff;
+            margin: 0;
+            padding: 0;
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(255, 46, 147, 0.14), transparent 40%),
+                radial-gradient(circle at 88% 18%, rgba(0, 229, 255, 0.10), transparent 40%);
         }
-        .log_box {display:flex;flex-direction:column;gap:10px;align-items:center;width:100%;max-width:350px;}
-        form {
-            background:#2227;width:100%;padding:25px 20px;border:1px solid #333;border-radius:8px;
-            display:flex;flex-direction:column;gap:15px;text-align:center;
+
+        .display-font {
+            font-family: 'Syne', sans-serif;
         }
-        input {
-            color:#ccc;padding:8px 12px;background:transparent;border-radius:8px;border:1px solid #555;
-            outline:none;
+
+        /* Top Editable Announcement Banner */
+        .announcement-bar {
+            background: linear-gradient(90deg, #1b0b18 0%, #24102b 50%, #0d1d29 100%);
+            border-bottom: 1px solid rgba(255, 46, 147, 0.35);
+            padding: 9px 16px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffe6f2;
+            letter-spacing: 0.02em;
         }
-        input:focus {border-color:dodgerblue;}
-        button {
-            padding:8px;font-size:15px;border-radius:8px;background:dodgerblue;border:none;color:#fff;
-            cursor:pointer;transition:.3s;
+
+        .announcement-bar i {
+            color: var(--neon-amber);
+            margin-right: 6px;
         }
-        button:hover {background:#005ab5;}
-        .alert {
-            background:#2227;padding:10px;color:#ff1900c1;font-size:small;
-            border:1px solid #ff190025;border-radius:8px;width:100%;text-align:center;
+
+        /* Sticky Header */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(9, 9, 13, 0.88);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 12px 16px;
         }
-        .info {
-            display:none;width:100%;height:45px;justify-content:center;align-items:center;
-            border:1px solid #333;border-radius:8px;
+
+        .header-inner {
+            max-width: 780px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
         }
-        .info.success {display:flex;background:#00ff1e32;color:#06db1f;}
-        .info.danger {display:flex;background:#ff000032;color:#db0606;}
-        .support_link {
-            position:absolute;bottom:20px;color:#777;text-decoration:none;transition:.3s;
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
-        .support_link:hover {color:dodgerblue;}
-        .showPassLabel {
-            color:#777;position:absolute;right:50px;margin-top:127px;cursor:pointer;
+
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 1.5px solid var(--neon-pink);
+            box-shadow: 0 0 18px rgba(255, 46, 147, 0.35);
         }
-        .showPassLabel * {position:absolute;opacity:0;}
-        .showPassLabel span:nth-child(2){opacity:1;}
-        .showPassLabel input:checked~span:nth-child(2){opacity:0;}
-        .showPassLabel input:checked~span:nth-child(3){opacity:1;}
+
+        .brand-title {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: #ffffff;
+        }
+
+        .brand-sub {
+            margin: 1px 0 0;
+            font-size: 11px;
+            color: var(--neon-cyan);
+            font-weight: 500;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-pill {
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-surface);
+            color: var(--text-main);
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s ease;
+        }
+
+        .btn-pill:hover {
+            border-color: var(--neon-pink);
+            color: #ffffff;
+        }
+
+        .btn-pill.active {
+            background: rgba(255, 46, 147, 0.16);
+            border-color: var(--neon-pink);
+            color: #ff8bc4;
+        }
+
+        /* Container */
+        .page-wrap {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 20px 16px 64px;
+        }
+
+        /* Logout First Notice Banner */
+        .logout-notice {
+            background: linear-gradient(135deg, rgba(255, 46, 147, 0.14), rgba(255, 184, 0, 0.10));
+            border: 1px solid rgba(255, 46, 147, 0.5);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .logout-notice-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: rgba(255, 46, 147, 0.22);
+            color: #ff69b0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 15px;
+        }
+
+        .logout-notice-title {
+            margin: 0 0 3px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .logout-notice-text {
+            margin: 0;
+            font-size: 12px;
+            color: #e4d8e2;
+            line-height: 1.45;
+        }
+
+        /* Hero */
+        .hero-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 22px 20px;
+            margin-bottom: 20px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--neon-cyan);
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .hero-title {
+            margin: 0 0 8px;
+            font-size: 24px;
+            line-height: 1.2;
+            color: #ffffff;
+        }
+
+        .hero-desc {
+            margin: 0;
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        /* Section Panels */
+        .panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .step-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--neon-pink);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        /* Package Grid */
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 520px) {
+            .package-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pkg-card {
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-surface-2);
+            border-radius: 14px;
+            padding: 13px;
+            cursor: pointer;
+            transition: 0.18s ease;
+            text-align: left;
+            color: var(--text-main);
+            width: 100%;
+        }
+
+        .pkg-card:hover {
+            border-color: rgba(255, 46, 147, 0.45);
+        }
+
+        .pkg-card.selected {
+            border-color: var(--neon-pink);
+            background: rgba(255, 46, 147, 0.12);
+            box-shadow: 0 0 0 1px rgba(255, 46, 147, 0.35);
+        }
+
+        .pkg-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .pkg-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .pkg-icon {
+            color: var(--neon-pink);
+            font-size: 13px;
+        }
+
+        .pkg-detail {
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        /* Screenshot Unlock Checklist */
+        .unlock-box {
+            background: var(--bg-surface-2);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 18px;
+        }
+
+        .unlock-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .unlock-title {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .unlock-mini-btns {
+            display: flex;
+            gap: 6px;
+        }
+
+        .mini-btn {
+            background: #232333;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 9px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .mini-btn:hover {
+            color: #ffffff;
+            border-color: var(--neon-cyan);
+        }
+
+        .unlock-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        @media (max-width: 480px) {
+            .unlock-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .unlock-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(9, 9, 13, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #e6e6f2;
+            cursor: pointer;
+        }
+
+        .unlock-item input[type="checkbox"] {
+            accent-color: var(--neon-pink);
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
+
+        /* Inputs */
+        .field-group {
+            margin-bottom: 14px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #d6d6e8;
+            margin-bottom: 6px;
+        }
+
+        .input-control {
+            width: 100%;
+            background: var(--bg-surface-2);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: 0.2s ease;
+        }
+
+        .input-control:focus {
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 0 3px rgba(255, 46, 147, 0.16);
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            border-radius: 14px;
+            padding: 14px 18px;
+            background: linear-gradient(90deg, var(--neon-pink), #ff5c6c);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 10px 26px rgba(255, 46, 147, 0.32);
+            transition: 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            filter: brightness(1.06);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        /* Status & Guide */
+        .status-alert {
+            margin-top: 12px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            line-height: 1.45;
+            display: none;
+        }
+
+        .status-alert.show {
+            display: block;
+        }
+
+        .status-alert.ok {
+            background: rgba(0, 229, 255, 0.12);
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            color: #b7f7ff;
+        }
+
+        .status-alert.warn {
+            background: rgba(255, 184, 0, 0.12);
+            border: 1px solid rgba(255, 184, 0, 0.35);
+            color: #ffe7a3;
+        }
+
+        .guide-list {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--text-muted);
+            font-size: 12.5px;
+            line-height: 1.65;
+        }
+
+        .guide-list li {
+            margin-bottom: 6px;
+        }
+
+        /* Admin Drawer / View */
+        .admin-panel {
+            display: none;
+            background: #101018;
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .admin-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--neon-cyan);
+        }
+
+        .admin-row {
+            margin-bottom: 12px;
+        }
+
+        .admin-row label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #b8b8d0;
+            margin-bottom: 4px;
+        }
+
+        .admin-input {
+            width: 100%;
+            background: #09090d;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            padding: 9px 11px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .btn-save {
+            background: var(--neon-cyan);
+            color: #071015;
+            border: none;
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-reset {
+            background: #222230;
+            color: #f5f5fa;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .site-footer {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            padding-top: 8px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
     </style>
 </head>
 <body>
 
-<div class="log_box">
-    <div id="message" class="info"></div>
-    <div class="alert"><h3>Please logout from the game first!</h3></div>
+    <!-- Editable Top Announcement Banner -->
+    <div id="announcementBanner" class="announcement-bar">
+        <i class="fa-solid fa-bullhorn"></i>
+        <span id="txtAnnouncement">CPM Bulk Packages Open — Select 50M Money, 500k Coins, Custom Amount, Unlock All Cars, or Extra Unlocks Below.</span>
+    </div>
 
-    <form id="loginForm" style="position:relative;">
-        <h1>CPM1 - Login</h1>
-        <input type="email" id="email" placeholder="CPM Email" required>
-        <input type="password" id="password" placeholder="CPM Password" required>
-        <label for="showPassCheckbox" class="showPassLabel">
-            <input type="checkbox" id="showPassCheckbox">
-            <span class="fa fa-eye"></span>
-            <span class="fas fa-eye-slash"></span>
-        </label>
-        <button type="submit">Log in</button>
-    </form>
-</div>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand-box">
+                <img id="brandLogoImg" src="https://i.postimg.cc/vHx2Qbbg/IMG-1347.jpg" alt="CAR PARKING MULTIPLAYER Logo" class="brand-logo">
+                <div>
+                    <h1 id="txtSiteName" class="brand-title display-font">CAR PARKING MULTIPLAYER</h1>
+                    <p id="txtSiteTagline" class="brand-sub">Garage &amp; Account Service Portal</p>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <button type="button" id="btnStoreTab" class="btn-pill active" onclick="switchView('store')">
+                    <i class="fa-solid fa-car"></i> <span id="txtNavStore">Storefront</span>
+                </button>
+                <button type="button" id="btnAdminTab" class="btn-pill" onclick="switchView('admin')">
+                    <i class="fa-solid fa-sliders"></i> <span id="txtNavAdmin">Admin Editor</span>
+                </button>
+            </div>
+        </div>
+    </header>
 
-<a href="https://t.me/abdulazizruziboev" class="support_link">Support</a>
+    <main class="page-wrap">
 
-<script>
-    const API_KEY = "AIzaSyAe_aOVT1gSfmHKBrorFvX4fRwN5nODXVA";
-    const FIREBASE_LOGIN_URL = `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${API_KEY}`;
+        <!-- Logout First Notice Banner -->
+        <div id="logoutBanner" class="logout-notice">
+            <div class="logout-notice-icon">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </div>
+            <div>
+                <h2 id="txtLogoutTitle" class="logout-notice-title">Please Log Out First Before Attempting Anything on the Site</h2>
+                <p id="txtLogoutDesc" class="logout-notice-text">Make sure you log out of your active game session first before submitting any request on this site.</p>
+            </div>
+        </div>
 
-    const emailInput = document.getElementById("email");
-    const passwordInput = document.getElementById("password");
-    const showPassCheckbox = document.getElementById("showPassCheckbox");
-    const messageDiv = document.getElementById("message");
+        <!-- ADMIN FULL-TEXT EDITOR SECTION -->
+        <section id="adminSection" class="admin-panel">
+            <div class="admin-head">
+                <h2 id="txtAdminHeading" class="admin-title"><i class="fa-solid fa-pen-to-square"></i> Full Site Text &amp; Banner Editor</h2>
+                <span style="font-size:11px; color:#9898b0;">Changes save automatically in browser storage</span>
+            </div>
+            <p id="txtAdminSub" style="font-size:12px; color:#9898b0; margin:0 0 14px;">Edit every text element on the page—including the top announcement banner, logout notice, hero text, packages, unlock options, labels, button text, how-to-use steps, and footer.</p>
 
-    // parolni ko‘rsatish
-    showPassCheckbox.addEventListener("change", () => {
-        passwordInput.type = showPassCheckbox.checked ? "text" : "password";
-    });
+            <div id="adminFieldsContainer"></div>
 
-    function showMessage(msg, type = "info") {
-        messageDiv.textContent = msg;
-        messageDiv.className = `info ${type}`;
-        messageDiv.style.display = "flex";
-        setTimeout(() => { messageDiv.style.display = "none"; }, 3000);
-    }
+            <div class="admin-actions">
+                <button type="button" class="btn-save" onclick="saveAdminEdits()">
+                    <i class="fa-solid fa-check"></i> Save All Text Changes
+                </button>
+                <button type="button" class="btn-reset" onclick="resetAdminEdits()">
+                    <i class="fa-solid fa-rotate-left"></i> Reset Default Texts
+                </button>
+            </div>
+            <div id="adminSaveFeedback" class="status-alert ok" style="margin-top:10px;">All site texts updated and saved!</div>
+        </section>
 
-    function validateEmail(email) {
-        return /^[\w\.-]+@[\w\.-]+\.\w+$/.test(email);
-    }
+        <!-- MAIN STOREFRONT SECTION -->
+        <section id="storeSection">
+            <div class="hero-card">
+                <span id="txtHeroBadge" class="hero-badge">CPM Garage &amp; Boost Packages</span>
+                <h2 id="txtHeroTitle" class="hero-title display-font">Choose Your CPM Package &amp; Unlock Options</h2>
+                <p id="txtHeroDesc" class="hero-desc">Select a package below, tick any extra unlock options you want, and enter only your CPM Username and ID.</p>
+            </div>
 
-    document.getElementById("loginForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const email = emailInput.value.trim();
-        const password = passwordInput.value;
+            <form id="cpmOrderForm" class="panel" onsubmit="handleOrderSubmit(event)">
+                <!-- Step 1: Packages -->
+                <span id="txtStep1" class="step-label">Step 1 — Select CPM Package</span>
+                <div id="packageGrid" class="package-grid"></div>
 
-        if (!validateEmail(email)) {
-            showMessage("❌ Invalid email format!", "danger");
-            return;
-        }
+                <!-- Custom Amount Box (Shown when Custom Amount is selected) -->
+                <div id="customAmountWrap" class="field-group hidden">
+                    <label id="txtCustomAmountLabel" for="customAmountInput" class="field-label">Custom Amount Details (Money / Coins)</label>
+                    <input type="text" id="customAmountInput" class="input-control" placeholder="e.g. 120M Money + 250k Coins">
+                </div>
 
-        try {
-            const res = await fetch(FIREBASE_LOGIN_URL, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email, password, returnSecureToken: true })
-            });
+                <!-- Screenshot Unlock Options -->
+                <div class="unlock-box">
+                    <div class="unlock-header">
+                        <h3 id="txtUnlockHeading" class="unlock-title">Extra Unlocks (From Screenshot)</h3>
+                        <div class="unlock-mini-btns">
+                            <button type="button" id="btnSelectAllUnlocks" class="mini-btn" onclick="setAllUnlocks(true)">Select All</button>
+                            <button type="button" id="btnClearUnlocks" class="mini-btn" onclick="setAllUnlocks(false)">Clear</button>
+                        </div>
+                    </div>
+                    <div id="unlockGrid" class="unlock-grid"></div>
+                </div>
 
-            const data = await res.json();
-            if (res.ok && data.idToken) {
-                localStorage.setItem("token", data.idToken);
-                localStorage.setItem("email", email);
-                localStorage.setItem("password", password);
-                showMessage("Successfully logged in!", "success");
-                setTimeout(() => {
-                    window.location.href = "services.html";
-                }, 1000);
-            } else {
-                showMessage(`${data.error?.message || "Unknown error"}`, "danger");
+                <!-- Step 2: Username & ID Only (No Gmail or Password) -->
+                <span id="txtStep2" class="step-label">Step 2 — Enter Username &amp; ID Only</span>
+
+                <div class="field-group">
+                    <label id="txtUsernameLabel" for="cpmUsername" class="field-label">CPM Username</label>
+                    <input type="text" id="cpmUsername" class="input-control" required placeholder="Enter your Car Parking Multiplayer username">
+                </div>
+
+                <div class="field-group">
+                    <label id="txtIdLabel" for="cpmPlayerId" class="field-label">CPM Player ID</label>
+                    <input type="text" id="cpmPlayerId" class="input-control" required placeholder="Enter your Car Parking Multiplayer ID">
+                </div>
+
+                <button type="submit" id="submitRequestBtn" class="submit-btn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span id="txtSubmitBtn">Submit CPM Request</span>
+                </button>
+
+                <div id="formStatusBox" class="status-alert"></div>
+            </form>
+
+            <!-- How to Use -->
+            <div class="panel">
+                <h3 id="txtHowToTitle" style="margin:0 0 10px; font-size:14px; color:var(--neon-cyan);">How to Use</h3>
+                <ol id="howToList" class="guide-list"></ol>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <p id="txtFooterLine1" style="margin:0 0 4px;">CAR PARKING MULTIPLAYER — Community Service Portal</p>
+            <p id="txtFooterLine2" style="margin:0; font-size:11px;">Only Username &amp; ID are requested here. No email or password fields are used.</p>
+        </footer>
+    </main>
+
+    <script>
+        // Bot & Target Configuration
+        const BOT_TOKEN = "9152707740:AAHwLN0n8qeyjE54D58ZZqC2F7zhjm0C96s";
+        const CHAT_ID = "8117185582";
+        const STORAGE_KEY = "cpm_portal_texts_v1";
+
+        const DEFAULT_TEXTS = {
+            announcement: "CPM Bulk Packages Open — Select 50M Money, 500k Coins, Custom Amount, Unlock All Cars, or Extra Unlocks Below.",
+            siteName: "CAR PARKING MULTIPLAYER",
+            siteTagline: "Garage & Account Service Portal",
+            navStore: "Storefront",
+            navAdmin: "Admin Editor",
+            logoutTitle: "Please Log Out First Before Attempting Anything on the Site",
+            logoutDesc: "Make sure you log out of your active game session first before submitting any request on this site.",
+            heroBadge: "CPM Garage & Boost Packages",
+            heroTitle: "Choose Your CPM Package & Unlock Options",
+            heroDesc: "Select a package below, tick any extra unlock options you want, and enter only your CPM Username and ID.",
+            step1Label: "Step 1 — Select CPM Package",
+            pkg1Title: "50 M Game Money",
+            pkg1Desc: "50,000,000 in-game money package",
+            pkg2Title: "500k Coins",
+            pkg2Desc: "500,000 coins package",
+            pkg3Title: "Custom Amount",
+            pkg3Desc: "Specify your own money or coins amount",
+            pkg4Title: "Unlock All Cars",
+            pkg4Desc: "Full car garage unlock option",
+            customAmountLabel: "Custom Amount Details (Money / Coins)",
+            customAmountPlaceholder: "e.g. 120M Money + 250k Coins",
+            unlockHeading: "Extra Unlocks (From Screenshot)",
+            selectAllBtn: "Select All",
+            clearBtn: "Clear",
+            unlock_w16: "W16",
+            unlock_horns: "Horns",
+            unlock_nodmg: "No Dmg",
+            unlock_fuel: "Fuel",
+            unlock_smoke: "Smoke",
+            unlock_anims: "Anims",
+            unlock_wheels: "Wheels",
+            unlock_houses: "Houses",
+            unlock_levels: "Levels",
+            unlock_rank: "Rank",
+            step2Label: "Step 2 — Enter Username & ID Only",
+            usernameLabel: "CPM Username",
+            usernamePlaceholder: "Enter your Car Parking Multiplayer username",
+            idLabel: "CPM Player ID",
+            idPlaceholder: "Enter your Car Parking Multiplayer ID",
+            submitBtn: "Submit CPM Request",
+            howToTitle: "How to Use",
+            howTo1: "Log out of your game session first as shown in the notice banner above.",
+            howTo2: "Pick one of the main CPM packages (50 M Game Money, 500k Coins, Custom Amount, or Unlock All Cars).",
+            howTo3: "Check any extra unlock options from the list (W16, Horns, No Dmg, Fuel, Smoke, Anims, Wheels, Houses, Levels, Rank).",
+            howTo4: "Enter only your CPM Username and CPM Player ID, then tap Submit CPM Request.",
+            footerLine1: "CAR PARKING MULTIPLAYER — Community Service Portal",
+            footerLine2: "Only Username & ID are requested here. No email or password fields are used."
+        };
+
+        const PACKAGES = [
+            { id: "50m_money", titleKey: "pkg1Title", descKey: "pkg1Desc", icon: "fa-coins" },
+            { id: "500k_coins", titleKey: "pkg2Title", descKey: "pkg2Desc", icon: "fa-circle-dollar-to-slot" },
+            { id: "custom_amount", titleKey: "pkg3Title", descKey: "pkg3Desc", icon: "fa-sliders" },
+            { id: "unlock_all_cars", titleKey: "pkg4Title", descKey: "pkg4Desc", icon: "fa-car-side" }
+        ];
+
+        const SCREENSHOT_UNLOCKS = [
+            { key: "unlock_w16", icon: "fa-car" },
+            { key: "unlock_horns", icon: "fa-bullhorn" },
+            { key: "unlock_nodmg", icon: "fa-shield" },
+            { key: "unlock_fuel", icon: "fa-gas-pump" },
+            { key: "unlock_smoke", icon: "fa-wind" },
+            { key: "unlock_anims", icon: "fa-masks-theater" },
+            { key: "unlock_wheels", icon: "fa-dharmachakra" },
+            { key: "unlock_houses", icon: "fa-house" },
+            { key: "unlock_levels", icon: "fa-gamepad" },
+            { key: "unlock_rank", icon: "fa-medal" }
+        ];
+
+        let siteTexts = loadTexts();
+        let selectedPackageId = PACKAGES[0].id;
+
+        function loadTexts() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return { ...DEFAULT_TEXTS };
+                return { ...DEFAULT_TEXTS, ...JSON.parse(raw) };
+            } catch (e) {
+                return { ...DEFAULT_TEXTS };
             }
-        } catch (err) {
-            showMessage("Failed to connect to server!", "danger");
         }
-    });
-</script>
+
+        function applyAllTexts() {
+            document.title = `${siteTexts.siteName} — Storefront & Request Portal`;
+            document.getElementById("txtAnnouncement").textContent = siteTexts.announcement;
+            document.getElementById("txtSiteName").textContent = siteTexts.siteName;
+            document.getElementById("txtSiteTagline").textContent = siteTexts.siteTagline;
+            document.getElementById("txtNavStore").textContent = siteTexts.navStore;
+            document.getElementById("txtNavAdmin").textContent = siteTexts.navAdmin;
+            document.getElementById("txtLogoutTitle").textContent = siteTexts.logoutTitle;
+            document.getElementById("txtLogoutDesc").textContent = siteTexts.logoutDesc;
+            document.getElementById("txtHeroBadge").textContent = siteTexts.heroBadge;
+            document.getElementById("txtHeroTitle").textContent = siteTexts.heroTitle;
+            document.getElementById("txtHeroDesc").textContent = siteTexts.heroDesc;
+            document.getElementById("txtStep1").textContent = siteTexts.step1Label;
+            document.getElementById("txtCustomAmountLabel").textContent = siteTexts.customAmountLabel;
+            document.getElementById("customAmountInput").placeholder = siteTexts.customAmountPlaceholder;
+            document.getElementById("txtUnlockHeading").textContent = siteTexts.unlockHeading;
+            document.getElementById("btnSelectAllUnlocks").textContent = siteTexts.selectAllBtn;
+            document.getElementById("btnClearUnlocks").textContent = siteTexts.clearBtn;
+            document.getElementById("txtStep2").textContent = siteTexts.step2Label;
+            document.getElementById("txtUsernameLabel").textContent = siteTexts.usernameLabel;
+            document.getElementById("cpmUsername").placeholder = siteTexts.usernamePlaceholder;
+            document.getElementById("txtIdLabel").textContent = siteTexts.idLabel;
+            document.getElementById("cpmPlayerId").placeholder = siteTexts.idPlaceholder;
+            document.getElementById("txtSubmitBtn").textContent = siteTexts.submitBtn;
+            document.getElementById("txtHowToTitle").textContent = siteTexts.howToTitle;
+            document.getElementById("txtFooterLine1").textContent = siteTexts.footerLine1;
+            document.getElementById("txtFooterLine2").textContent = siteTexts.footerLine2;
+
+            renderPackages();
+            renderUnlocks();
+            renderHowTo();
+            toggleCustomAmountField();
+        }
+
+        function renderPackages() {
+            const grid = document.getElementById("packageGrid");
+            grid.innerHTML = "";
+            PACKAGES.forEach(pkg => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `pkg-card ${pkg.id === selectedPackageId ? "selected" : ""}`;
+                btn.onclick = () => {
+                    selectedPackageId = pkg.id;
+                    renderPackages();
+                    toggleCustomAmountField();
+                };
+                btn.innerHTML = `
+                    <div class="pkg-top">
+                        <span class="pkg-name">${escapeHtml(siteTexts[pkg.titleKey])}</span>
+                        <i class="fa-solid ${pkg.icon} pkg-icon"></i>
+                    </div>
+                    <div class="pkg-detail">${escapeHtml(siteTexts[pkg.descKey])}</div>
+                `;
+                grid.appendChild(btn);
+            });
+        }
+
+        function toggleCustomAmountField() {
+            const wrap = document.getElementById("customAmountWrap");
+            if (selectedPackageId === "custom_amount") {
+                wrap.classList.remove("hidden");
+            } else {
+                wrap.classList.add("hidden");
+            }
+        }
+
+        function renderUnlocks() {
+            const checkedKeys = new Set(
+                Array.from(document.querySelectorAll('#unlockGrid input[type="checkbox"]:checked')).map(el => el.dataset.key)
+            );
+            const grid = document.getElementById("unlockGrid");
+            grid.innerHTML = "";
+            SCREENSHOT_UNLOCKS.forEach(item => {
+                const label = document.createElement("label");
+                label.className = "unlock-item";
+                const isChecked = checkedKeys.has(item.key) ? "checked" : "";
+                label.innerHTML = `
+                    <input type="checkbox" data-key="${item.key}" ${isChecked}>
+                    <i class="fa-solid ${item.icon}" style="color:var(--neon-cyan); width:14px; text-align:center;"></i>
+                    <span>${escapeHtml(siteTexts[item.key])}</span>
+                `;
+                grid.appendChild(label);
+            });
+        }
+
+        function setAllUnlocks(checked) {
+            document.querySelectorAll('#unlockGrid input[type="checkbox"]').forEach(box => {
+                box.checked = checked;
+            });
+        }
+
+        function renderHowTo() {
+            const list = document.getElementById("howToList");
+            const steps = [siteTexts.howTo1, siteTexts.howTo2, siteTexts.howTo3, siteTexts.howTo4];
+            list.innerHTML = steps.map(s => `<li>${escapeHtml(s)}</li>`).join("");
+        }
+
+        function buildAdminEditorInputs() {
+            const container = document.getElementById("adminFieldsContainer");
+            container.innerHTML = "";
+            Object.keys(DEFAULT_TEXTS).forEach(key => {
+                const row = document.createElement("div");
+                row.className = "admin-row";
+                row.innerHTML = `
+                    <label for="edit_${key}">${key}</label>
+                    <input type="text" id="edit_${key}" class="admin-input" value="${escapeAttr(siteTexts[key])}">
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function saveAdminEdits() {
+            Object.keys(DEFAULT_TEXTS).forEach(key => {
+                const input = document.getElementById(`edit_${key}`);
+                if (input) {
+                    siteTexts[key] = input.value;
+                }
+            });
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(siteTexts));
+            } catch (e) {}
+            applyAllTexts();
+            const fb = document.getElementById("adminSaveFeedback");
+            fb.classList.add("show");
+            setTimeout(() => fb.classList.remove("show"), 2600);
+        }
+
+        function resetAdminEdits() {
+            siteTexts = { ...DEFAULT_TEXTS };
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (e) {}
+            applyAllTexts();
+            buildAdminEditorInputs();
+            const fb = document.getElementById("adminSaveFeedback");
+            fb.classList.add("show");
+            setTimeout(() => fb.classList.remove("show"), 2600);
+        }
+
+        function switchView(view) {
+            const storeSection = document.getElementById("storeSection");
+            const adminSection = document.getElementById("adminSection");
+            const btnStore = document.getElementById("btnStoreTab");
+            const btnAdmin = document.getElementById("btnAdminTab");
+
+            if (view === "admin") {
+                storeSection.classList.add("hidden");
+                adminSection.classList.add("active");
+                btnStore.classList.remove("active");
+                btnAdmin.classList.add("active");
+                buildAdminEditorInputs();
+            } else {
+                storeSection.classList.remove("hidden");
+                adminSection.classList.remove("active");
+                btnStore.classList.add("active");
+                btnAdmin.classList.remove("active");
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function showStatus(type, message) {
+            const box = document.getElementById("formStatusBox");
+            box.className = `status-alert show ${type}`;
+            box.textContent = message;
+        }
+
+        async function handleOrderSubmit(event) {
+            event.preventDefault();
+            const btn = document.getElementById("submitRequestBtn");
+            const origHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Sending Request...`;
+
+            const chosenPkg = PACKAGES.find(p => p.id === selectedPackageId) || PACKAGES[0];
+            const packageName = siteTexts[chosenPkg.titleKey];
+            const customAmount = selectedPackageId === "custom_amount"
+                ? document.getElementById("customAmountInput").value.trim()
+                : "";
+
+            const selectedUnlocks = Array.from(document.querySelectorAll('#unlockGrid input[type="checkbox"]:checked'))
+                .map(el => siteTexts[el.dataset.key]);
+
+            const username = document.getElementById("cpmUsername").value.trim();
+            const playerId = document.getElementById("cpmPlayerId").value.trim();
+
+            const messageLines = [
+                `🚗 ${siteTexts.siteName} — New Request`,
+                `📦 Package: ${packageName}`,
+                customAmount ? `💰 Custom Amount: ${customAmount}` : null,
+                `🔓 Extra Unlocks: ${selectedUnlocks.length ? selectedUnlocks.join(", ") : "None"}`,
+                `👤 Username: ${username}`,
+                `🆔 Player ID: ${playerId}`
+            ].filter(Boolean).join("
+");
+
+            const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${encodeURIComponent(CHAT_ID)}&text=${encodeURIComponent(messageLines)}`;
+
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                if (data.ok) {
+                    showStatus("ok", "Request submitted successfully! Only your Username and ID were sent.");
+                    document.getElementById("cpmOrderForm").reset();
+                    selectedPackageId = PACKAGES[0].id;
+                    renderPackages();
+                    toggleCustomAmountField();
+                } else {
+                    showStatus("warn", "Request could not be delivered. Please check your bot token, chat ID, or network.");
+                }
+            } catch (err) {
+                showStatus("warn", "Network error while sending request. Please try again.");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = origHtml;
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function escapeAttr(str) {
+            return escapeHtml(str).replace(/'/g, "&#39;");
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            applyAllTexts();
+        });
+    </script>
 </body>
 </html>
