@@ -27,7 +27,7 @@
         html, body {
             margin: 0;
             padding: 0;
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-canvas);
             color: var(--text-main);
             min-height: 100vh;
@@ -39,7 +39,7 @@
         }
 
         .display-font {
-            font-family: 'Syne', sans-serif;
+            font-family: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         .announcement-bar {
@@ -62,8 +62,7 @@
             position: sticky;
             top: 0;
             z-index: 40;
-            background: rgba(9, 9, 13, 0.92);
-            backdrop-filter: blur(14px);
+            background: rgba(9, 9, 13, 0.96);
             border-bottom: 1px solid var(--border-subtle);
             padding: 12px 16px;
         }
@@ -760,95 +759,95 @@
         </footer>
     </main>
 
-    <script>
+    <script id="mainAppScript">
         const BOT_TOKEN = "9152707740:AAHwLN0n8qeyjE54D58ZZqC2F7zhjm0C96s";
         const OWNER_CHAT_ID = "8117185582";
         const TEAMMATE_CHAT_ID = "6379178177";
-        const STORAGE_KEY = "cpm_portal_texts_v6";
+        const STORAGE_KEY = "cpm_portal_texts_v7";
 
         const DEFAULT_TEXTS = {
-        "announcement": "CPM Bulk Packages Live Now — Select 50M, 500K, Custom Money/Coins, Unlock All Cars, Ranks, or Clan Options Below.",
-        "siteName": "CAR PARKING MULTIPLAYER",
-        "siteTagline": "Garage & Account Service Portal • Fast Queue",
-        "navStore": "Storefront",
-        "navAdmin": "Admin Editor",
-        "logoutTitle": "Please Log Out First Before Attempting Anything on the Site",
-        "logoutDesc": "Make sure you log out of your active game session first before submitting any request on this site.",
-        "adminHeading": "Full Site Text, Instruction & Source Code Generator",
-        "adminSub": "Edit every text string on the site—including the announcement banner, logout banner, username/ID drop instruction, packages, unlocks, and clan options—then generate fresh source code for GitHub.",
-        "heroBadge": "CPM Garage & Boost Packages • Active",
-        "heroTitle": "Choose Your CPM Package & Unlock Options",
-        "heroDesc": "Select a package below, tick any unlock or clan options you need, and drop only your CPM Username and ID.",
-        "step1Label": "Step 1 — Select Package or Option",
-        "pkg1Title": "💵 50M",
-        "pkg1Desc": "50M in-game money package",
-        "pkg2Title": "💎 500K",
-        "pkg2Desc": "500K coins package",
-        "pkg3Title": "💵 Custom money",
-        "pkg3Desc": "Enter your custom money amount",
-        "pkg4Title": "💎 Custom coins",
-        "pkg4Desc": "Enter your custom coins amount",
-        "pkg5Title": "💎 100 coins",
-        "pkg5Desc": "100 coins package",
-        "pkg6Title": "Custom Amount",
-        "pkg6Desc": "Specify a custom money or coins amount",
-        "pkg7Title": "Unlock All Cars",
-        "pkg7Desc": "Full car garage unlock option",
-        "pkg8Title": "🚗 Unlock levels",
-        "pkg8Desc": "Unlock game levels option",
-        "pkg9Title": "🚗 Reset levels",
-        "pkg9Desc": "Reset game levels option",
-        "pkg10Title": "👑 King rank",
-        "pkg10Desc": "King rank option",
-        "pkg11Title": "👑 Max rank",
-        "pkg11Desc": "Max rank option",
-        "customMoneyLabel": "Custom Money Amount",
-        "customMoneyPlaceholder": "e.g. 100M money",
-        "customCoinsLabel": "Custom Coins Amount",
-        "customCoinsPlaceholder": "e.g. 2,500 coins",
-        "customAmountLabel": "Custom Amount Details",
-        "customAmountPlaceholder": "e.g. 120M money + 500 coins",
-        "unlockHeading": "Extra Unlocks",
-        "selectAllBtn": "Select All",
-        "clearBtn": "Clear",
-        "unlock_w16": "🚗 W16",
-        "unlock_horns": "🔊 Horns",
-        "unlock_nodmg": "🛡️ No Dmg",
-        "unlock_fuel": "⛽ Fuel",
-        "unlock_smoke": "💨 Smoke",
-        "unlock_anims": "🎭 Anims",
-        "unlock_wheels": "🛞 Wheels",
-        "unlock_houses": "🏠 Houses",
-        "unlock_levels_tag": "🎮 Levels",
-        "unlock_rank_tag": "🏅 Rank",
-        "clanCoinsHeading": "Clan Unlock Coins",
-        "clanAreasHeading": "Clan Area Options",
-        "clanOwnerOnlyRule": "⚠️ Notice: Only a clan owner can use this option unless it won't work.",
-        "clan_100_coins": "Clan 100 coins",
-        "clan_500_coins": "Clan 500 coins",
-        "clan_1000_coins": "Clan 1000 coins",
-        "clan_car_wash": "Clan Car Wash",
-        "clan_gas_station": "Clan Gas Station",
-        "clan_car_service": "Clan Car Service",
-        "clan_drag_area": "Clan Drag Area",
-        "clan_drift_track": "Clan Drift Track",
-        "clan_footbal_field": "Clan Footbal Field",
-        "clan_car_sell": "Clan Car Sell",
-        "step2Label": "Step 2 — Drop Your Username & ID Only",
-        "dropUsernameIdInstruction": "Drop your CPM Username and CPM Player ID below (no Gmail or password needed).",
-        "usernameLabel": "CPM Username",
-        "usernamePlaceholder": "Drop your Car Parking Multiplayer username",
-        "idLabel": "CPM Player ID",
-        "idPlaceholder": "Drop your Car Parking Multiplayer ID",
-        "submitBtn": "Submit CPM Request",
-        "howToTitle": "How to Use",
-        "howTo1": "Log out of your game session first as shown in the warning banner above.",
-        "howTo2": "Select your package or option (including 50M, 500K, Custom money, Custom coins, 100 coins, Custom Amount, Unlock All Cars, Unlock/Reset levels, or King/Max rank).",
-        "howTo3": "Only a clan owner can use Clan Unlock Coins or Clan Area Options unless it won't work.",
-        "howTo4": "Drop your CPM Username and CPM Player ID, then tap Submit CPM Request.",
-        "footerLine1": "CAR PARKING MULTIPLAYER — Community Service Portal",
-        "footerLine2": "Only Username & ID are collected here. No email or password fields are used."
-};
+            "announcement": "CPM Bulk Packages Live Now — Select 50M, 500K, Custom Money/Coins, Unlock All Cars, Ranks, or Clan Options Below.",
+            "siteName": "CAR PARKING MULTIPLAYER",
+            "siteTagline": "Garage & Account Service Portal • Fast Queue",
+            "navStore": "Storefront",
+            "navAdmin": "Admin Editor",
+            "logoutTitle": "Please Log Out First Before Attempting Anything on the Site",
+            "logoutDesc": "Make sure you log out of your active game session first before submitting any request on this site.",
+            "adminHeading": "Full Site Text, Instruction & Source Code Generator",
+            "adminSub": "Edit every text string on the site—including the announcement banner, logout banner, username/ID drop instruction, packages, unlocks, and clan options—then generate fresh source code for GitHub.",
+            "heroBadge": "CPM Garage & Boost Packages • Active",
+            "heroTitle": "Choose Your CPM Package & Unlock Options",
+            "heroDesc": "Select a package below, tick any unlock or clan options you need, and drop only your CPM Username and ID.",
+            "step1Label": "Step 1 — Select Package or Option",
+            "pkg1Title": "💵 50M",
+            "pkg1Desc": "50M in-game money package",
+            "pkg2Title": "💎 500K",
+            "pkg2Desc": "500K coins package",
+            "pkg3Title": "💵 Custom money",
+            "pkg3Desc": "Enter your custom money amount",
+            "pkg4Title": "💎 Custom coins",
+            "pkg4Desc": "Enter your custom coins amount",
+            "pkg5Title": "💎 100 coins",
+            "pkg5Desc": "100 coins package",
+            "pkg6Title": "Custom Amount",
+            "pkg6Desc": "Specify a custom money or coins amount",
+            "pkg7Title": "Unlock All Cars",
+            "pkg7Desc": "Full car garage unlock option",
+            "pkg8Title": "🚗 Unlock levels",
+            "pkg8Desc": "Unlock game levels option",
+            "pkg9Title": "🚗 Reset levels",
+            "pkg9Desc": "Reset game levels option",
+            "pkg10Title": "👑 King rank",
+            "pkg10Desc": "King rank option",
+            "pkg11Title": "👑 Max rank",
+            "pkg11Desc": "Max rank option",
+            "customMoneyLabel": "Custom Money Amount",
+            "customMoneyPlaceholder": "e.g. 100M money",
+            "customCoinsLabel": "Custom Coins Amount",
+            "customCoinsPlaceholder": "e.g. 2,500 coins",
+            "customAmountLabel": "Custom Amount Details",
+            "customAmountPlaceholder": "e.g. 120M money + 500 coins",
+            "unlockHeading": "Extra Unlocks",
+            "selectAllBtn": "Select All",
+            "clearBtn": "Clear",
+            "unlock_w16": "🚗 W16",
+            "unlock_horns": "🔊 Horns",
+            "unlock_nodmg": "🛡️ No Dmg",
+            "unlock_fuel": "⛽ Fuel",
+            "unlock_smoke": "💨 Smoke",
+            "unlock_anims": "🎭 Anims",
+            "unlock_wheels": "🛞 Wheels",
+            "unlock_houses": "🏠 Houses",
+            "unlock_levels_tag": "🎮 Levels",
+            "unlock_rank_tag": "🏅 Rank",
+            "clanCoinsHeading": "Clan Unlock Coins",
+            "clanAreasHeading": "Clan Area Options",
+            "clanOwnerOnlyRule": "⚠️ Notice: Only a clan owner can use this option unless it won't work.",
+            "clan_100_coins": "Clan 100 coins",
+            "clan_500_coins": "Clan 500 coins",
+            "clan_1000_coins": "Clan 1000 coins",
+            "clan_car_wash": "Clan Car Wash",
+            "clan_gas_station": "Clan Gas Station",
+            "clan_car_service": "Clan Car Service",
+            "clan_drag_area": "Clan Drag Area",
+            "clan_drift_track": "Clan Drift Track",
+            "clan_footbal_field": "Clan Footbal Field",
+            "clan_car_sell": "Clan Car Sell",
+            "step2Label": "Step 2 — Drop Your Username & ID Only",
+            "dropUsernameIdInstruction": "Drop your CPM Username and CPM Player ID below (no Gmail or password needed).",
+            "usernameLabel": "CPM Username",
+            "usernamePlaceholder": "Drop your Car Parking Multiplayer username",
+            "idLabel": "CPM Player ID",
+            "idPlaceholder": "Drop your Car Parking Multiplayer ID",
+            "submitBtn": "Submit CPM Request",
+            "howToTitle": "How to Use",
+            "howTo1": "Log out of your game session first as shown in the warning banner above.",
+            "howTo2": "Select your package or option (including 50M, 500K, Custom money, Custom coins, 100 coins, Custom Amount, Unlock All Cars, Unlock/Reset levels, or King/Max rank).",
+            "howTo3": "Only a clan owner can use Clan Unlock Coins or Clan Area Options unless it won't work.",
+            "howTo4": "Drop your CPM Username and CPM Player ID, then tap Submit CPM Request.",
+            "footerLine1": "CAR PARKING MULTIPLAYER — Community Service Portal",
+            "footerLine2": "Only Username & ID are collected here. No email or password fields are used."
+        };
 
         const PACKAGES = [
             { id: "50m_money", titleKey: "pkg1Title", descKey: "pkg1Desc", icon: "fa-money-bill-wave" },
@@ -900,10 +899,22 @@
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (!raw) return Object.assign({}, DEFAULT_TEXTS);
-                return Object.assign({}, DEFAULT_TEXTS, JSON.parse(raw));
+                const parsed = JSON.parse(raw);
+                if (!parsed || typeof parsed !== "object") return Object.assign({}, DEFAULT_TEXTS);
+                return Object.assign({}, DEFAULT_TEXTS, parsed);
             } catch (e) {
                 return Object.assign({}, DEFAULT_TEXTS);
             }
+        }
+
+        function setText(id, val) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = val;
+        }
+
+        function setPlaceholder(id, val) {
+            const el = document.getElementById(id);
+            if (el) el.placeholder = val;
         }
 
         function applyAllTexts() {
@@ -913,46 +924,49 @@
                 }
             });
             document.title = siteTexts.siteName + " — Storefront & Request Portal";
-            document.getElementById("txtAnnouncement").textContent = siteTexts.announcement;
-            document.getElementById("txtSiteName").textContent = siteTexts.siteName;
-            document.getElementById("txtSiteTagline").textContent = siteTexts.siteTagline;
-            document.getElementById("txtNavStore").textContent = siteTexts.navStore;
-            document.getElementById("txtNavAdmin").textContent = siteTexts.navAdmin;
-            document.getElementById("txtLogoutTitle").textContent = siteTexts.logoutTitle;
-            document.getElementById("txtLogoutDesc").textContent = siteTexts.logoutDesc;
-            document.getElementById("txtAdminHeading").innerHTML = '<i class="fa-solid fa-pen-to-square"></i> ' + escapeHtml(siteTexts.adminHeading);
-            document.getElementById("txtAdminSub").textContent = siteTexts.adminSub;
-            document.getElementById("txtHeroBadge").textContent = siteTexts.heroBadge;
-            document.getElementById("txtHeroTitle").textContent = siteTexts.heroTitle;
-            document.getElementById("txtHeroDesc").textContent = siteTexts.heroDesc;
-            document.getElementById("txtStep1").textContent = siteTexts.step1Label;
+            setText("txtAnnouncement", siteTexts.announcement);
+            setText("txtSiteName", siteTexts.siteName);
+            setText("txtSiteTagline", siteTexts.siteTagline);
+            setText("txtNavStore", siteTexts.navStore);
+            setText("txtNavAdmin", siteTexts.navAdmin);
+            setText("txtLogoutTitle", siteTexts.logoutTitle);
+            setText("txtLogoutDesc", siteTexts.logoutDesc);
+            const adminHeadEl = document.getElementById("txtAdminHeading");
+            if (adminHeadEl) {
+                adminHeadEl.innerHTML = '<i class="fa-solid fa-pen-to-square"></i> ' + escapeHtml(siteTexts.adminHeading);
+            }
+            setText("txtAdminSub", siteTexts.adminSub);
+            setText("txtHeroBadge", siteTexts.heroBadge);
+            setText("txtHeroTitle", siteTexts.heroTitle);
+            setText("txtHeroDesc", siteTexts.heroDesc);
+            setText("txtStep1", siteTexts.step1Label);
 
-            document.getElementById("txtCustomMoneyLabel").textContent = siteTexts.customMoneyLabel;
-            document.getElementById("customMoneyInput").placeholder = siteTexts.customMoneyPlaceholder;
-            document.getElementById("txtCustomCoinsLabel").textContent = siteTexts.customCoinsLabel;
-            document.getElementById("customCoinsInput").placeholder = siteTexts.customCoinsPlaceholder;
-            document.getElementById("txtCustomAmountLabel").textContent = siteTexts.customAmountLabel;
-            document.getElementById("customAmountInput").placeholder = siteTexts.customAmountPlaceholder;
+            setText("txtCustomMoneyLabel", siteTexts.customMoneyLabel);
+            setPlaceholder("customMoneyInput", siteTexts.customMoneyPlaceholder);
+            setText("txtCustomCoinsLabel", siteTexts.customCoinsLabel);
+            setPlaceholder("customCoinsInput", siteTexts.customCoinsPlaceholder);
+            setText("txtCustomAmountLabel", siteTexts.customAmountLabel);
+            setPlaceholder("customAmountInput", siteTexts.customAmountPlaceholder);
 
-            document.getElementById("txtUnlockHeading").textContent = siteTexts.unlockHeading;
-            document.getElementById("btnSelectAllUnlocks").textContent = siteTexts.selectAllBtn;
-            document.getElementById("btnClearUnlocks").textContent = siteTexts.clearBtn;
+            setText("txtUnlockHeading", siteTexts.unlockHeading);
+            setText("btnSelectAllUnlocks", siteTexts.selectAllBtn);
+            setText("btnClearUnlocks", siteTexts.clearBtn);
 
-            document.getElementById("txtClanCoinsHeading").textContent = siteTexts.clanCoinsHeading;
-            document.getElementById("txtClanCoinsRule").textContent = siteTexts.clanOwnerOnlyRule;
-            document.getElementById("txtClanAreasHeading").textContent = siteTexts.clanAreasHeading;
-            document.getElementById("txtClanAreasRule").textContent = siteTexts.clanOwnerOnlyRule;
+            setText("txtClanCoinsHeading", siteTexts.clanCoinsHeading);
+            setText("txtClanCoinsRule", siteTexts.clanOwnerOnlyRule);
+            setText("txtClanAreasHeading", siteTexts.clanAreasHeading);
+            setText("txtClanAreasRule", siteTexts.clanOwnerOnlyRule);
 
-            document.getElementById("txtStep2").textContent = siteTexts.step2Label;
-            document.getElementById("txtDropInstruction").textContent = siteTexts.dropUsernameIdInstruction;
-            document.getElementById("txtUsernameLabel").textContent = siteTexts.usernameLabel;
-            document.getElementById("cpmUsername").placeholder = siteTexts.usernamePlaceholder;
-            document.getElementById("txtIdLabel").textContent = siteTexts.idLabel;
-            document.getElementById("cpmPlayerId").placeholder = siteTexts.idPlaceholder;
-            document.getElementById("txtSubmitBtn").textContent = siteTexts.submitBtn;
-            document.getElementById("txtHowToTitle").textContent = siteTexts.howToTitle;
-            document.getElementById("txtFooterLine1").textContent = siteTexts.footerLine1;
-            document.getElementById("txtFooterLine2").textContent = siteTexts.footerLine2;
+            setText("txtStep2", siteTexts.step2Label);
+            setText("txtDropInstruction", siteTexts.dropUsernameIdInstruction);
+            setText("txtUsernameLabel", siteTexts.usernameLabel);
+            setPlaceholder("cpmUsername", siteTexts.usernamePlaceholder);
+            setText("txtIdLabel", siteTexts.idLabel);
+            setPlaceholder("cpmPlayerId", siteTexts.idPlaceholder);
+            setText("txtSubmitBtn", siteTexts.submitBtn);
+            setText("txtHowToTitle", siteTexts.howToTitle);
+            setText("txtFooterLine1", siteTexts.footerLine1);
+            setText("txtFooterLine2", siteTexts.footerLine2);
 
             renderPackages();
             renderUnlocks();
@@ -962,8 +976,9 @@
 
         function renderPackages() {
             const grid = document.getElementById("packageGrid");
+            if (!grid) return;
             grid.innerHTML = "";
-            PACKAGES.forEach(pkg => {
+            PACKAGES.forEach(function (pkg) {
                 const btn = document.createElement("button");
                 btn.type = "button";
                 btn.className = "pkg-card " + (pkg.id === selectedPackageId ? "selected" : "");
@@ -978,15 +993,19 @@
         }
 
         function toggleCustomInputs() {
-            document.getElementById("customMoneyWrap").classList.toggle("hidden", selectedPackageId !== "custom_money");
-            document.getElementById("customCoinsWrap").classList.toggle("hidden", selectedPackageId !== "custom_coins");
-            document.getElementById("customAmountWrap").classList.toggle("hidden", selectedPackageId !== "custom_amount");
+            const m = document.getElementById("customMoneyWrap");
+            const c = document.getElementById("customCoinsWrap");
+            const a = document.getElementById("customAmountWrap");
+            if (m) m.classList.toggle("hidden", selectedPackageId !== "custom_money");
+            if (c) c.classList.toggle("hidden", selectedPackageId !== "custom_coins");
+            if (a) a.classList.toggle("hidden", selectedPackageId !== "custom_amount");
         }
 
         function populateChecklist(gridId, items, checkedKeys) {
             const grid = document.getElementById(gridId);
+            if (!grid) return;
             grid.innerHTML = "";
-            items.forEach(item => {
+            items.forEach(function (item) {
                 const label = document.createElement("label");
                 label.className = "unlock-item";
                 const isChecked = checkedKeys.has(item.key) ? "checked" : "";
@@ -996,27 +1015,31 @@
         }
 
         function renderUnlocks() {
-            const checkedKeys = new Set(Array.from(document.querySelectorAll('.unlock-box input[type="checkbox"]:checked')).map(el => el.dataset.key));
+            const checkedKeys = new Set(Array.from(document.querySelectorAll('.unlock-box input[type="checkbox"]:checked')).map(function (el) { return el.dataset.key; }));
             populateChecklist("unlockGrid", EXTRA_UNLOCK_ITEMS, checkedKeys);
             populateChecklist("clanCoinsGrid", CLAN_COIN_ITEMS, checkedKeys);
             populateChecklist("clanAreasGrid", CLAN_AREA_ITEMS, checkedKeys);
         }
 
         function setAllUnlocks(checked) {
-            document.querySelectorAll('.unlock-box input[type="checkbox"]').forEach(box => {
+            document.querySelectorAll('.unlock-box input[type="checkbox"]').forEach(function (box) {
                 box.checked = checked;
             });
         }
 
         function renderHowTo() {
             const list = document.getElementById("howToList");
-            list.innerHTML = [siteTexts.howTo1, siteTexts.howTo2, siteTexts.howTo3, siteTexts.howTo4].map(s => "<li>" + escapeHtml(s) + "</li>").join("");
+            if (!list) return;
+            list.innerHTML = [siteTexts.howTo1, siteTexts.howTo2, siteTexts.howTo3, siteTexts.howTo4].map(function (s) {
+                return "<li>" + escapeHtml(s) + "</li>";
+            }).join("");
         }
 
         function buildAdminEditorInputs() {
             const container = document.getElementById("adminFieldsContainer");
+            if (!container) return;
             container.innerHTML = "";
-            Object.keys(DEFAULT_TEXTS).forEach(key => {
+            Object.keys(DEFAULT_TEXTS).forEach(function (key) {
                 const row = document.createElement("div");
                 row.className = "admin-row";
                 row.innerHTML = '<label for="edit_' + key + '">' + escapeHtml(key) + '</label><input type="text" id="edit_' + key + '" class="admin-input" value="' + escapeAttr(siteTexts[key]) + '">';
@@ -1026,7 +1049,7 @@
 
         function collectEditorTexts() {
             const updated = Object.assign({}, DEFAULT_TEXTS);
-            Object.keys(DEFAULT_TEXTS).forEach(key => {
+            Object.keys(DEFAULT_TEXTS).forEach(function (key) {
                 const input = document.getElementById("edit_" + key);
                 updated[key] = input ? input.value : siteTexts[key];
             });
@@ -1034,179 +1057,37 @@
         }
 
         function buildStandaloneHtmlSource(customTexts) {
-            const serializedTexts = JSON.stringify(customTexts, null, 8).replace(/</g, "\\u003c");
-            const rawHtml = document.documentElement.outerHTML;
-            const cutIndex = rawHtml.lastIndexOf("<script>");
-            const headAndBody = cutIndex !== -1 ? rawHtml.slice(0, cutIndex) : rawHtml;
-            const lines = [
-                "<script>",
-                'const BOT_TOKEN = "' + BOT_TOKEN + '";',
-                'const OWNER_CHAT_ID = "' + OWNER_CHAT_ID + '";',
-                'const TEAMMATE_CHAT_ID = "' + TEAMMATE_CHAT_ID + '";',
-                'const STORAGE_KEY = "' + STORAGE_KEY + '";',
-                "const DEFAULT_TEXTS = " + serializedTexts + ";",
-                "const PACKAGES = " + JSON.stringify(PACKAGES) + ";",
-                "const EXTRA_UNLOCK_ITEMS = " + JSON.stringify(EXTRA_UNLOCK_ITEMS) + ";",
-                "const CLAN_COIN_ITEMS = " + JSON.stringify(CLAN_COIN_ITEMS) + ";",
-                "const CLAN_AREA_ITEMS = " + JSON.stringify(CLAN_AREA_ITEMS) + ";",
-                "let siteTexts = loadTexts();",
-                "let selectedPackageId = PACKAGES[0].id;",
-                "function loadTexts() { try { const raw = localStorage.getItem(STORAGE_KEY); if (!raw) return Object.assign({}, DEFAULT_TEXTS); return Object.assign({}, DEFAULT_TEXTS, JSON.parse(raw)); } catch (e) { return Object.assign({}, DEFAULT_TEXTS); } }",
-                "function applyAllTexts() {",
-                '  document.title = siteTexts.siteName + " — Storefront & Request Portal";',
-                '  document.getElementById("txtAnnouncement").textContent = siteTexts.announcement;',
-                '  document.getElementById("txtSiteName").textContent = siteTexts.siteName;',
-                '  document.getElementById("txtSiteTagline").textContent = siteTexts.siteTagline;',
-                '  document.getElementById("txtNavStore").textContent = siteTexts.navStore;',
-                '  document.getElementById("txtNavAdmin").textContent = siteTexts.navAdmin;',
-                '  document.getElementById("txtLogoutTitle").textContent = siteTexts.logoutTitle;',
-                '  document.getElementById("txtLogoutDesc").textContent = siteTexts.logoutDesc;',
-                '  document.getElementById("txtAdminHeading").innerHTML = \'<i class="fa-solid fa-pen-to-square"></i> \' + escapeHtml(siteTexts.adminHeading);',
-                '  document.getElementById("txtAdminSub").textContent = siteTexts.adminSub;',
-                '  document.getElementById("txtHeroBadge").textContent = siteTexts.heroBadge;',
-                '  document.getElementById("txtHeroTitle").textContent = siteTexts.heroTitle;',
-                '  document.getElementById("txtHeroDesc").textContent = siteTexts.heroDesc;',
-                '  document.getElementById("txtStep1").textContent = siteTexts.step1Label;',
-                '  document.getElementById("txtCustomMoneyLabel").textContent = siteTexts.customMoneyLabel;',
-                '  document.getElementById("customMoneyInput").placeholder = siteTexts.customMoneyPlaceholder;',
-                '  document.getElementById("txtCustomCoinsLabel").textContent = siteTexts.customCoinsLabel;',
-                '  document.getElementById("customCoinsInput").placeholder = siteTexts.customCoinsPlaceholder;',
-                '  document.getElementById("txtCustomAmountLabel").textContent = siteTexts.customAmountLabel;',
-                '  document.getElementById("customAmountInput").placeholder = siteTexts.customAmountPlaceholder;',
-                '  document.getElementById("txtUnlockHeading").textContent = siteTexts.unlockHeading;',
-                '  document.getElementById("btnSelectAllUnlocks").textContent = siteTexts.selectAllBtn;',
-                '  document.getElementById("btnClearUnlocks").textContent = siteTexts.clearBtn;',
-                '  document.getElementById("txtClanCoinsHeading").textContent = siteTexts.clanCoinsHeading;',
-                '  document.getElementById("txtClanCoinsRule").textContent = siteTexts.clanOwnerOnlyRule;',
-                '  document.getElementById("txtClanAreasHeading").textContent = siteTexts.clanAreasHeading;',
-                '  document.getElementById("txtClanAreasRule").textContent = siteTexts.clanOwnerOnlyRule;',
-                '  document.getElementById("txtStep2").textContent = siteTexts.step2Label;',
-                '  document.getElementById("txtDropInstruction").textContent = siteTexts.dropUsernameIdInstruction;',
-                '  document.getElementById("txtUsernameLabel").textContent = siteTexts.usernameLabel;',
-                '  document.getElementById("cpmUsername").placeholder = siteTexts.usernamePlaceholder;',
-                '  document.getElementById("txtIdLabel").textContent = siteTexts.idLabel;',
-                '  document.getElementById("cpmPlayerId").placeholder = siteTexts.idPlaceholder;',
-                '  document.getElementById("txtSubmitBtn").textContent = siteTexts.submitBtn;',
-                '  document.getElementById("txtHowToTitle").textContent = siteTexts.howToTitle;',
-                '  document.getElementById("txtFooterLine1").textContent = siteTexts.footerLine1;',
-                '  document.getElementById("txtFooterLine2").textContent = siteTexts.footerLine2;',
-                "  renderPackages(); renderUnlocks(); renderHowTo(); toggleCustomInputs();",
-                "}",
-                "function renderPackages() {",
-                '  const grid = document.getElementById("packageGrid"); grid.innerHTML = "";',
-                "  PACKAGES.forEach(pkg => {",
-                '    const btn = document.createElement("button"); btn.type = "button";',
-                '    btn.className = "pkg-card " + (pkg.id === selectedPackageId ? "selected" : "");',
-                "    btn.onclick = function () { selectedPackageId = pkg.id; renderPackages(); toggleCustomInputs(); };",
-                '    btn.innerHTML = \'<div class="pkg-top"><span class="pkg-name">\' + escapeHtml(siteTexts[pkg.titleKey]) + \'</span><i class="fa-solid \' + pkg.icon + \' pkg-icon"></i></div><div class="pkg-detail">\' + escapeHtml(siteTexts[pkg.descKey]) + "</div>";',
-                "    grid.appendChild(btn);",
-                "  });",
-                "}",
-                "function toggleCustomInputs() {",
-                '  document.getElementById("customMoneyWrap").classList.toggle("hidden", selectedPackageId !== "custom_money");',
-                '  document.getElementById("customCoinsWrap").classList.toggle("hidden", selectedPackageId !== "custom_coins");',
-                '  document.getElementById("customAmountWrap").classList.toggle("hidden", selectedPackageId !== "custom_amount");',
-                "}",
-                "function populateChecklist(gridId, items, checkedKeys) {",
-                '  const grid = document.getElementById(gridId); grid.innerHTML = "";',
-                "  items.forEach(item => {",
-                '    const label = document.createElement("label"); label.className = "unlock-item";',
-                '    const isChecked = checkedKeys.has(item.key) ? "checked" : "";',
-                '    label.innerHTML = \'<input type="checkbox" data-key="\' + item.key + \'" data-clan="\' + (item.isClan ? "true" : "false") + \'" \' + isChecked + \'><i class="fa-solid \' + item.icon + \'" style="color:var(--neon-cyan); width:14px; text-align:center;"></i><span>\' + escapeHtml(siteTexts[item.key]) + "</span>";',
-                "    grid.appendChild(label);",
-                "  });",
-                "}",
-                "function renderUnlocks() {",
-                '  const checkedKeys = new Set(Array.from(document.querySelectorAll(\'.unlock-box input[type="checkbox"]:checked\')).map(el => el.dataset.key));',
-                '  populateChecklist("unlockGrid", EXTRA_UNLOCK_ITEMS, checkedKeys);',
-                '  populateChecklist("clanCoinsGrid", CLAN_COIN_ITEMS, checkedKeys);',
-                '  populateChecklist("clanAreasGrid", CLAN_AREA_ITEMS, checkedKeys);',
-                "}",
-                'function setAllUnlocks(checked) { document.querySelectorAll(\'.unlock-box input[type="checkbox"]\').forEach(box => { box.checked = checked; }); }',
-                "function renderHowTo() {",
-                '  const list = document.getElementById("howToList");',
-                '  list.innerHTML = [siteTexts.howTo1, siteTexts.howTo2, siteTexts.howTo3, siteTexts.howTo4].map(s => "<li>" + escapeHtml(s) + "</li>").join("");',
-                "}",
-                "function buildAdminEditorInputs() {",
-                '  const container = document.getElementById("adminFieldsContainer"); container.innerHTML = "";',
-                "  Object.keys(DEFAULT_TEXTS).forEach(key => {",
-                '    const row = document.createElement("div"); row.className = "admin-row";',
-                '    row.innerHTML = \'<label for="edit_\' + key + \'">\' + escapeHtml(key) + \'</label><input type="text" id="edit_\' + key + \'" class="admin-input" value="\' + escapeAttr(siteTexts[key]) + \'">\';',
-                "    container.appendChild(row);",
-                "  });",
-                "}",
-                "function collectEditorTexts() {",
-                "  const updated = Object.assign({}, DEFAULT_TEXTS);",
-                '  Object.keys(DEFAULT_TEXTS).forEach(key => { const input = document.getElementById("edit_" + key); updated[key] = input ? input.value : siteTexts[key]; });',
-                "  return updated;",
-                "}",
-                "function generateNewSourceCode(showNotice) {",
-                "  siteTexts = collectEditorTexts();",
-                "  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(siteTexts)); } catch (e) {}",
-                "  applyAllTexts();",
-                '  const box = document.getElementById("generatedSourceBox"); if (box) { box.value = buildStandaloneHtmlSource(siteTexts); }',
-                "  if (showNotice) {",
-                '    const fb = document.getElementById("adminSaveFeedback"); fb.className = "status-alert ok show";',
-                '    fb.textContent = "Live preview updated and fresh source code generated below! Copy or download .TXT to paste into GitHub.";',
-                "  }",
-                "}",
-                "function copyGeneratedCode() {",
-                "  generateNewSourceCode(false);",
-                '  const box = document.getElementById("generatedSourceBox"); box.select();',
-                '  if (navigator.clipboard) { navigator.clipboard.writeText(box.value).catch(function () { document.execCommand("copy"); }); } else { document.execCommand("copy"); }',
-                '  const fb = document.getElementById("adminSaveFeedback"); fb.className = "status-alert ok show"; fb.textContent = "Updated source code copied to clipboard!";',
-                "}",
-                "function downloadGeneratedTxt() {",
-                "  generateNewSourceCode(false);",
-                '  const box = document.getElementById("generatedSourceBox");',
-                '  const blob = new Blob([box.value], { type: "text/plain;charset=utf-8" });',
-                "  const url = URL.createObjectURL(blob);",
-                '  const a = document.createElement("a"); a.href = url; a.download = "car-parking-multiplayer-updated.txt"; a.click();',
-                "  URL.revokeObjectURL(url);",
-                "}",
-                "function resetAdminEdits() {",
-                "  siteTexts = Object.assign({}, DEFAULT_TEXTS);",
-                "  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}",
-                '  applyAllTexts(); buildAdminEditorInputs(); const box = document.getElementById("generatedSourceBox"); if (box) { box.value = buildStandaloneHtmlSource(siteTexts); }',
-                '  const fb = document.getElementById("adminSaveFeedback"); fb.className = "status-alert ok show"; fb.textContent = "Reset to default texts and regenerated source code.";',
-                "}",
-                "function switchView(view) {",
-                '  const storeSection = document.getElementById("storeSection"); const adminSection = document.getElementById("adminSection");',
-                '  const btnStore = document.getElementById("btnStoreTab"); const btnAdmin = document.getElementById("btnAdminTab");',
-                '  if (view === "admin") { storeSection.classList.add("hidden"); adminSection.classList.add("active"); btnStore.classList.remove("active"); btnAdmin.classList.add("active"); buildAdminEditorInputs(); const box = document.getElementById("generatedSourceBox"); if (box) { box.value = buildStandaloneHtmlSource(siteTexts); } }',
-                '  else { storeSection.classList.remove("hidden"); adminSection.classList.remove("active"); btnStore.classList.add("active"); btnAdmin.classList.remove("active"); }',
-                '  window.scrollTo({ top: 0, behavior: "smooth" });',
-                "}",
-                'function showStatus(type, message) { const box = document.getElementById("formStatusBox"); box.className = "status-alert show " + type; box.textContent = message; }',
-                "async function handleOrderSubmit(event) {",
-                "  event.preventDefault();",
-                '  const btn = document.getElementById("submitRequestBtn"); const origHtml = btn.innerHTML; btn.disabled = true; btn.innerHTML = \'<i class="fa-solid fa-spinner fa-spin"></i> Sending Request...\';',
-                "  const chosenPkg = PACKAGES.find(p => p.id === selectedPackageId) || PACKAGES[0];",
-                "  const packageName = siteTexts[chosenPkg.titleKey];",
-                '  const customMoney = document.getElementById("customMoneyInput").value.trim();',
-                '  const customCoins = document.getElementById("customCoinsInput").value.trim();',
-                '  const customAmount = document.getElementById("customAmountInput").value.trim();',
-                '  const checkedBoxes = Array.from(document.querySelectorAll(\'.unlock-box input[type="checkbox"]:checked\'));',
-                '  const hasClanOption = checkedBoxes.some(el => el.dataset.clan === "true");',
-                "  const selectedItems = checkedBoxes.map(el => siteTexts[el.dataset.key]);",
-                '  const username = document.getElementById("cpmUsername").value.trim();',
-                '  const playerId = document.getElementById("cpmPlayerId").value.trim();',
-                '  const nl = String.fromCharCode(10);',
-                '  const messageLines = ["🚗 " + siteTexts.siteName + " — New Request", "📦 Package: " + packageName, customMoney ? "💵 Custom Money: " + customMoney : null, customCoins ? "💎 Custom Coins: " + customCoins : null, customAmount ? "🎛️ Custom Amount: " + customAmount : null, "🔓 Selected Options: " + (selectedItems.length ? selectedItems.join(", ") : "None"), hasClanOption ? "🛡️ Clan Routing: Owner Only (Hidden from teammate)" : "👥 Clan Routing: Shared with Teammate", "👤 Username: " + username, "🆔 Player ID: " + playerId].filter(Boolean).join(nl);',
-                "  const targets = hasClanOption ? [OWNER_CHAT_ID] : [OWNER_CHAT_ID, TEAMMATE_CHAT_ID].filter(Boolean);",
-                "  try {",
-                '    const responses = await Promise.all(targets.map(id => fetch("https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage?chat_id=" + encodeURIComponent(id) + "&text=" + encodeURIComponent(messageLines)).then(r => r.json())));',
-                '    if (responses.some(r => r && r.ok)) { showStatus("ok", "Request submitted! Only your Username and ID were sent."); document.getElementById("cpmOrderForm").reset(); selectedPackageId = PACKAGES[0].id; renderPackages(); toggleCustomInputs(); }',
-                '    else { showStatus("warn", "Request could not be delivered. Check network or bot settings."); }',
-                '  } catch (err) { showStatus("warn", "Network error while sending request."); }',
-                "  finally { btn.disabled = false; btn.innerHTML = origHtml; }",
-                "}",
-                'function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }',
-                "function escapeAttr(str) { return escapeHtml(str).replace(/'/g, \"&#39;\"); }",
-                'window.addEventListener("DOMContentLoaded", function () { applyAllTexts(); });',
-                "</script>"
-            ].join("\n");
-            return "<!DOCTYPE html>\n" + headAndBody + lines + "\n</body>\n</html>";
+            const serializedTexts = JSON.stringify(customTexts, null, 12).replace(/</g, "\\u003c");
+            const currentScript = document.getElementById("mainAppScript");
+            if (!currentScript) return document.documentElement.outerHTML;
+            const scriptBody = currentScript.textContent;
+            const updatedScriptBody = scriptBody.replace(
+                /const DEFAULT_TEXTS = \{[\s\S]*?\n        \};/,
+                "const DEFAULT_TEXTS = " + serializedTexts + ";"
+            );
+            const cloneDoc = document.documentElement.cloneNode(true);
+            const cloneAdmin = cloneDoc.querySelector("#adminSection");
+            const cloneStore = cloneDoc.querySelector("#storeSection");
+            const cloneBtnStore = cloneDoc.querySelector("#btnStoreTab");
+            const cloneBtnAdmin = cloneDoc.querySelector("#btnAdminTab");
+            const cloneAdminInputs = cloneDoc.querySelector("#adminFieldsContainer");
+            const cloneCodeBox = cloneDoc.querySelector("#generatedSourceBox");
+            const cloneFeedback = cloneDoc.querySelector("#adminSaveFeedback");
+            if (cloneAdmin) cloneAdmin.classList.remove("active");
+            if (cloneStore) cloneStore.classList.remove("hidden");
+            if (cloneBtnStore) cloneBtnStore.classList.add("active");
+            if (cloneBtnAdmin) cloneBtnAdmin.classList.remove("active");
+            if (cloneAdminInputs) cloneAdminInputs.innerHTML = "";
+            if (cloneCodeBox) cloneCodeBox.textContent = "";
+            if (cloneFeedback) {
+                cloneFeedback.className = "status-alert ok";
+                cloneFeedback.textContent = "";
+            }
+            const cloneScript = cloneDoc.querySelector("#mainAppScript");
+            if (cloneScript) {
+                cloneScript.textContent = updatedScriptBody;
+            }
+            return "<!DOCTYPE html>\n" + cloneDoc.outerHTML;
         }
 
         function generateNewSourceCode(showNotice) {
@@ -1221,28 +1102,36 @@
             }
             if (showNotice) {
                 const fb = document.getElementById("adminSaveFeedback");
-                fb.className = "status-alert ok show";
-                fb.textContent = "Live preview updated and fresh source code generated below! Copy or download .TXT to paste into GitHub.";
+                if (fb) {
+                    fb.className = "status-alert ok show";
+                    fb.textContent = "Live preview updated and fresh source code generated below! Copy or download .TXT to paste into GitHub.";
+                }
             }
         }
 
         function copyGeneratedCode() {
             generateNewSourceCode(false);
             const box = document.getElementById("generatedSourceBox");
+            if (!box) return;
             box.select();
-            if (navigator.clipboard) {
-                navigator.clipboard.writeText(box.value).catch(function () { document.execCommand("copy"); });
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(box.value).catch(function () {
+                    document.execCommand("copy");
+                });
             } else {
                 document.execCommand("copy");
             }
             const fb = document.getElementById("adminSaveFeedback");
-            fb.className = "status-alert ok show";
-            fb.textContent = "Updated source code copied to clipboard!";
+            if (fb) {
+                fb.className = "status-alert ok show";
+                fb.textContent = "Updated source code copied to clipboard!";
+            }
         }
 
         function downloadGeneratedTxt() {
             generateNewSourceCode(false);
             const box = document.getElementById("generatedSourceBox");
+            if (!box) return;
             const blob = new Blob([box.value], { type: "text/plain;charset=utf-8" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
@@ -1264,8 +1153,10 @@
                 box.value = buildStandaloneHtmlSource(siteTexts);
             }
             const fb = document.getElementById("adminSaveFeedback");
-            fb.className = "status-alert ok show";
-            fb.textContent = "Reset to default texts and regenerated source code.";
+            if (fb) {
+                fb.className = "status-alert ok show";
+                fb.textContent = "Reset to default texts and regenerated source code.";
+            }
         }
 
         function switchView(view) {
@@ -1275,26 +1166,27 @@
             const btnAdmin = document.getElementById("btnAdminTab");
 
             if (view === "admin") {
-                storeSection.classList.add("hidden");
-                adminSection.classList.add("active");
-                btnStore.classList.remove("active");
-                btnAdmin.classList.add("active");
+                if (storeSection) storeSection.classList.add("hidden");
+                if (adminSection) adminSection.classList.add("active");
+                if (btnStore) btnStore.classList.remove("active");
+                if (btnAdmin) btnAdmin.classList.add("active");
                 buildAdminEditorInputs();
                 const box = document.getElementById("generatedSourceBox");
                 if (box) {
                     box.value = buildStandaloneHtmlSource(siteTexts);
                 }
             } else {
-                storeSection.classList.remove("hidden");
-                adminSection.classList.remove("active");
-                btnStore.classList.add("active");
-                btnAdmin.classList.remove("active");
+                if (storeSection) storeSection.classList.remove("hidden");
+                if (adminSection) adminSection.classList.remove("active");
+                if (btnStore) btnStore.classList.add("active");
+                if (btnAdmin) btnAdmin.classList.remove("active");
             }
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
         function showStatus(type, message) {
             const box = document.getElementById("formStatusBox");
+            if (!box) return;
             box.className = "status-alert show " + type;
             box.textContent = message;
         }
@@ -1306,15 +1198,15 @@
             btn.disabled = true;
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending Request...';
 
-            const chosenPkg = PACKAGES.find(p => p.id === selectedPackageId) || PACKAGES[0];
+            const chosenPkg = PACKAGES.find(function (p) { return p.id === selectedPackageId; }) || PACKAGES[0];
             const packageName = siteTexts[chosenPkg.titleKey];
             const customMoney = document.getElementById("customMoneyInput").value.trim();
             const customCoins = document.getElementById("customCoinsInput").value.trim();
             const customAmount = document.getElementById("customAmountInput").value.trim();
 
             const checkedBoxes = Array.from(document.querySelectorAll('.unlock-box input[type="checkbox"]:checked'));
-            const hasClanOption = checkedBoxes.some(el => el.dataset.clan === "true");
-            const selectedItems = checkedBoxes.map(el => siteTexts[el.dataset.key]);
+            const hasClanOption = checkedBoxes.some(function (el) { return el.dataset.clan === "true"; });
+            const selectedItems = checkedBoxes.map(function (el) { return siteTexts[el.dataset.key]; });
 
             const username = document.getElementById("cpmUsername").value.trim();
             const playerId = document.getElementById("cpmPlayerId").value.trim();
@@ -1335,11 +1227,11 @@
             const targets = hasClanOption ? [OWNER_CHAT_ID] : [OWNER_CHAT_ID, TEAMMATE_CHAT_ID].filter(Boolean);
 
             try {
-                const responses = await Promise.all(targets.map(id => {
+                const responses = await Promise.all(targets.map(function (id) {
                     const url = "https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage?chat_id=" + encodeURIComponent(id) + "&text=" + encodeURIComponent(messageLines);
-                    return fetch(url).then(r => r.json());
+                    return fetch(url).then(function (r) { return r.json(); });
                 }));
-                if (responses.some(r => r && r.ok)) {
+                if (responses.some(function (r) { return r && r.ok; })) {
                     showStatus("ok", "Request submitted! Only your Username and ID were sent.");
                     document.getElementById("cpmOrderForm").reset();
                     selectedPackageId = PACKAGES[0].id;
@@ -1368,9 +1260,11 @@
             return escapeHtml(str).replace(/'/g, "&#39;");
         }
 
-        window.addEventListener("DOMContentLoaded", function () {
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", applyAllTexts);
+        } else {
             applyAllTexts();
-        });
+        }
     </script>
 </body>
 </html>
