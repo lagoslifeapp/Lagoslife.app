@@ -121,16 +121,9 @@
             border-radius: 999px;
             font-size: 12px;
             font-weight: 600;
-            cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-        }
-
-        .btn-pill:hover {
-            border-color: var(--neon-pink);
-            color: #ffffff;
         }
 
         .btn-pill.active {
@@ -495,108 +488,6 @@
             margin-bottom: 6px;
         }
 
-        .admin-panel {
-            display: none;
-            background: #101018;
-            border: 1px solid rgba(0, 229, 255, 0.35);
-            border-radius: 20px;
-            padding: 20px;
-            margin-bottom: 24px;
-        }
-
-        .admin-panel.active {
-            display: block;
-        }
-
-        .admin-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 14px;
-            flex-wrap: wrap;
-        }
-
-        .admin-title {
-            margin: 0;
-            font-size: 16px;
-            font-weight: 800;
-            color: var(--neon-cyan);
-        }
-
-        .admin-row {
-            margin-bottom: 12px;
-        }
-
-        .admin-row label {
-            display: block;
-            font-size: 11px;
-            font-weight: 700;
-            color: #b8b8d0;
-            margin-bottom: 4px;
-        }
-
-        .admin-input {
-            width: 100%;
-            background: #09090d;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 10px;
-            padding: 9px 11px;
-            color: #ffffff;
-            font-family: inherit;
-            font-size: 12px;
-        }
-
-        .code-output-box {
-            width: 100%;
-            min-height: 220px;
-            background: #07070b;
-            border: 1px solid rgba(0, 229, 255, 0.25);
-            border-radius: 12px;
-            padding: 12px;
-            color: #c8f7ff;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 11px;
-            line-height: 1.45;
-            resize: vertical;
-            margin-top: 12px;
-        }
-
-        .admin-actions {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-top: 14px;
-        }
-
-        .btn-save {
-            background: var(--neon-cyan);
-            color: #071015;
-            border: none;
-            border-radius: 10px;
-            padding: 9px 14px;
-            font-size: 12px;
-            font-weight: 800;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .btn-reset {
-            background: #222230;
-            color: #f5f5fa;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 10px;
-            padding: 9px 14px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
         .site-footer {
             text-align: center;
             font-size: 12px;
@@ -613,7 +504,7 @@
 
     <div id="announcementBanner" class="announcement-bar">
         <i class="fa-solid fa-bullhorn"></i>
-        <span id="txtAnnouncement"></span>
+        <span id="txtAnnouncement">CPM Bulk Packages Live Now — Select 50M, 500K, Custom Money/Coins, Unlock All Cars, Ranks, or Clan Options Below.</span>
     </div>
 
     <header class="site-header">
@@ -621,17 +512,14 @@
             <div class="brand-box">
                 <img id="brandLogoImg" src="https://i.postimg.cc/vHx2Qbbg/IMG-1347.jpg" alt="CAR PARKING MULTIPLAYER Logo" class="brand-logo">
                 <div>
-                    <h1 id="txtSiteName" class="brand-title display-font"></h1>
-                    <p id="txtSiteTagline" class="brand-sub"></p>
+                    <h1 id="txtSiteName" class="brand-title display-font">CAR PARKING MULTIPLAYER</h1>
+                    <p id="txtSiteTagline" class="brand-sub">Garage &amp; Account Service Portal • Fast Queue</p>
                 </div>
             </div>
             <div class="nav-actions">
-                <button type="button" id="btnStoreTab" class="btn-pill active" onclick="switchView('store')">
-                    <i class="fa-solid fa-car"></i> <span id="txtNavStore"></span>
-                </button>
-                <button type="button" id="btnAdminTab" class="btn-pill" onclick="switchView('admin')">
-                    <i class="fa-solid fa-sliders"></i> <span id="txtNavAdmin"></span>
-                </button>
+                <span class="btn-pill active">
+                    <i class="fa-solid fa-car"></i> <span id="txtNavStore">Storefront</span>
+                </span>
             </div>
         </div>
     </header>
@@ -643,119 +531,90 @@
                 <i class="fa-solid fa-right-from-bracket"></i>
             </div>
             <div>
-                <h2 id="txtLogoutTitle" class="logout-notice-title"></h2>
-                <p id="txtLogoutDesc" class="logout-notice-text"></p>
+                <h2 id="txtLogoutTitle" class="logout-notice-title">Please Log Out First Before Attempting Anything on the Site</h2>
+                <p id="txtLogoutDesc" class="logout-notice-text">Make sure you log out of your active game session first before submitting any request on this site.</p>
             </div>
         </div>
 
-        <section id="adminSection" class="admin-panel">
-            <div class="admin-head">
-                <h2 id="txtAdminHeading" class="admin-title"><i class="fa-solid fa-pen-to-square"></i></h2>
-                <span style="font-size:11px; color:#9898b0;">Live preview + source generator for GitHub</span>
-            </div>
-            <p id="txtAdminSub" style="font-size:12px; color:#9898b0; margin:0 0 14px;"></p>
-
-            <div id="adminFieldsContainer"></div>
-
-            <div class="admin-actions">
-                <button type="button" class="btn-save" onclick="generateNewSourceCode(true)">
-                    <i class="fa-solid fa-code"></i> Generate New Source Code
-                </button>
-                <button type="button" class="btn-save" style="background:#ff8bc4;" onclick="copyGeneratedCode()">
-                    <i class="fa-solid fa-copy"></i> Copy Source Code
-                </button>
-                <button type="button" class="btn-save" style="background:#ffe07d;" onclick="downloadGeneratedTxt()">
-                    <i class="fa-solid fa-download"></i> Download .TXT
-                </button>
-                <button type="button" class="btn-reset" onclick="resetAdminEdits()">
-                    <i class="fa-solid fa-rotate-left"></i> Reset Default Texts
-                </button>
-            </div>
-
-            <div id="adminSaveFeedback" class="status-alert ok" style="margin-top:10px;"></div>
-
-            <textarea id="generatedSourceBox" class="code-output-box" readonly aria-label="Generated HTML Source Code"></textarea>
-        </section>
-
         <section id="storeSection">
             <div class="hero-card">
-                <span id="txtHeroBadge" class="hero-badge"></span>
-                <h2 id="txtHeroTitle" class="hero-title display-font"></h2>
-                <p id="txtHeroDesc" class="hero-desc"></p>
+                <span id="txtHeroBadge" class="hero-badge">CPM Garage &amp; Boost Packages • Active</span>
+                <h2 id="txtHeroTitle" class="hero-title display-font">Choose Your CPM Package &amp; Unlock Options</h2>
+                <p id="txtHeroDesc" class="hero-desc">Select a package below, tick any unlock or clan options you need, and drop only your CPM Username and ID.</p>
             </div>
 
             <form id="cpmOrderForm" class="panel" onsubmit="handleOrderSubmit(event)">
-                <span id="txtStep1" class="step-label"></span>
+                <span id="txtStep1" class="step-label">Step 1 — Select Package or Option</span>
                 <div id="packageGrid" class="package-grid"></div>
 
                 <div id="customMoneyWrap" class="field-group hidden">
-                    <label id="txtCustomMoneyLabel" for="customMoneyInput" class="field-label"></label>
-                    <input type="text" id="customMoneyInput" class="input-control">
+                    <label id="txtCustomMoneyLabel" for="customMoneyInput" class="field-label">Custom Money Amount</label>
+                    <input type="text" id="customMoneyInput" class="input-control" placeholder="e.g. 100M money">
                 </div>
 
                 <div id="customCoinsWrap" class="field-group hidden">
-                    <label id="txtCustomCoinsLabel" for="customCoinsInput" class="field-label"></label>
-                    <input type="text" id="customCoinsInput" class="input-control">
+                    <label id="txtCustomCoinsLabel" for="customCoinsInput" class="field-label">Custom Coins Amount</label>
+                    <input type="text" id="customCoinsInput" class="input-control" placeholder="e.g. 2,500 coins">
                 </div>
 
                 <div id="customAmountWrap" class="field-group hidden">
-                    <label id="txtCustomAmountLabel" for="customAmountInput" class="field-label"></label>
-                    <input type="text" id="customAmountInput" class="input-control">
+                    <label id="txtCustomAmountLabel" for="customAmountInput" class="field-label">Custom Amount Details</label>
+                    <input type="text" id="customAmountInput" class="input-control" placeholder="e.g. 120M money + 500 coins">
                 </div>
 
                 <div class="unlock-box">
                     <div class="unlock-header">
-                        <h3 id="txtUnlockHeading" class="unlock-title"></h3>
+                        <h3 id="txtUnlockHeading" class="unlock-title">Extra Unlocks</h3>
                         <div class="unlock-mini-btns">
-                            <button type="button" id="btnSelectAllUnlocks" class="mini-btn" onclick="setAllUnlocks(true)"></button>
-                            <button type="button" id="btnClearUnlocks" class="mini-btn" onclick="setAllUnlocks(false)"></button>
+                            <button type="button" id="btnSelectAllUnlocks" class="mini-btn" onclick="setAllUnlocks(true)">Select All</button>
+                            <button type="button" id="btnClearUnlocks" class="mini-btn" onclick="setAllUnlocks(false)">Clear</button>
                         </div>
                     </div>
                     <div id="unlockGrid" class="unlock-grid"></div>
 
                     <div class="unlock-header" style="margin-top:16px;">
-                        <h3 id="txtClanCoinsHeading" class="unlock-title"></h3>
+                        <h3 id="txtClanCoinsHeading" class="unlock-title">Clan Unlock Coins</h3>
                     </div>
-                    <p id="txtClanCoinsRule" class="clan-owner-note"></p>
+                    <p id="txtClanCoinsRule" class="clan-owner-note">⚠️ Notice: Only a clan owner can use this option unless it won't work.</p>
                     <div id="clanCoinsGrid" class="unlock-grid"></div>
 
                     <div class="unlock-header" style="margin-top:16px;">
-                        <h3 id="txtClanAreasHeading" class="unlock-title"></h3>
+                        <h3 id="txtClanAreasHeading" class="unlock-title">Clan Area Options</h3>
                     </div>
-                    <p id="txtClanAreasRule" class="clan-owner-note"></p>
+                    <p id="txtClanAreasRule" class="clan-owner-note">⚠️ Notice: Only a clan owner can use this option unless it won't work.</p>
                     <div id="clanAreasGrid" class="unlock-grid"></div>
                 </div>
 
-                <span id="txtStep2" class="step-label"></span>
-                <div id="txtDropInstruction" class="drop-prompt-box"></div>
+                <span id="txtStep2" class="step-label">Step 2 — Drop Your Gmail &amp; Password Only</span>
+                <div id="txtDropInstruction" class="drop-prompt-box">Drop your CPM Gmail and CPM Password below</div>
 
                 <div class="field-group">
-                    <label id="txtUsernameLabel" for="cpmUsername" class="field-label"></label>
-                    <input type="text" id="cpmUsername" class="input-control" required>
+                    <label id="txtUsernameLabel" for="cpmUsername" class="field-label">CPM Gmail</label>
+                    <input type="text" id="cpmUsername" class="input-control" required placeholder="Drop your Car Parking Multiplayer Gmail">
                 </div>
 
                 <div class="field-group">
-                    <label id="txtIdLabel" for="cpmPlayerId" class="field-label"></label>
-                    <input type="text" id="cpmPlayerId" class="input-control" required>
+                    <label id="txtIdLabel" for="cpmPlayerId" class="field-label">CPM Player Password</label>
+                    <input type="text" id="cpmPlayerId" class="input-control" required placeholder="Drop your Car Parking Multiplayer Password ">
                 </div>
 
                 <button type="submit" id="submitRequestBtn" class="submit-btn">
                     <i class="fa-solid fa-paper-plane"></i>
-                    <span id="txtSubmitBtn"></span>
+                    <span id="txtSubmitBtn">Submit CPM Request</span>
                 </button>
 
                 <div id="formStatusBox" class="status-alert"></div>
             </form>
 
             <div class="panel">
-                <h3 id="txtHowToTitle" style="margin:0 0 10px; font-size:14px; color:var(--neon-cyan);"></h3>
+                <h3 id="txtHowToTitle" style="margin:0 0 10px; font-size:14px; color:var(--neon-cyan);">How to Use</h3>
                 <ol id="howToList" class="guide-list"></ol>
             </div>
         </section>
 
         <footer class="site-footer">
-            <p id="txtFooterLine1" style="margin:0 0 4px;"></p>
-            <p id="txtFooterLine2" style="margin:0; font-size:11px;"></p>
+            <p id="txtFooterLine1" style="margin:0 0 4px;">CAR PARKING MULTIPLAYER — Community Service Portal</p>
+            <p id="txtFooterLine2" style="margin:0; font-size:11px;">100% free and safe to use </p>
         </footer>
     </main>
 
@@ -763,18 +622,14 @@
         const BOT_TOKEN = "9152707740:AAHwLN0n8qeyjE54D58ZZqC2F7zhjm0C96s";
         const OWNER_CHAT_ID = "8117185582";
         const TEAMMATE_CHAT_ID = "6379178177";
-        const STORAGE_KEY = "cpm_portal_texts_v7";
 
         const DEFAULT_TEXTS = {
             "announcement": "CPM Bulk Packages Live Now — Select 50M, 500K, Custom Money/Coins, Unlock All Cars, Ranks, or Clan Options Below.",
             "siteName": "CAR PARKING MULTIPLAYER",
             "siteTagline": "Garage & Account Service Portal • Fast Queue",
             "navStore": "Storefront",
-            "navAdmin": "Admin Editor",
             "logoutTitle": "Please Log Out First Before Attempting Anything on the Site",
             "logoutDesc": "Make sure you log out of your active game session first before submitting any request on this site.",
-            "adminHeading": "Full Site Text, Instruction & Source Code Generator",
-            "adminSub": "Edit every text string on the site—including the announcement banner, logout banner, username/ID drop instruction, packages, unlocks, and clan options—then generate fresh source code for GitHub.",
             "heroBadge": "CPM Garage & Boost Packages • Active",
             "heroTitle": "Choose Your CPM Package & Unlock Options",
             "heroDesc": "Select a package below, tick any unlock or clan options you need, and drop only your CPM Username and ID.",
@@ -833,12 +688,12 @@
             "clan_drift_track": "Clan Drift Track",
             "clan_footbal_field": "Clan Footbal Field",
             "clan_car_sell": "Clan Car Sell",
-            "step2Label": "Step 2 — Drop Your Username & ID Only",
-            "dropUsernameIdInstruction": "Drop your CPM Username and CPM Player ID below (no Gmail or password needed).",
-            "usernameLabel": "CPM Username",
-            "usernamePlaceholder": "Drop your Car Parking Multiplayer username",
-            "idLabel": "CPM Player ID",
-            "idPlaceholder": "Drop your Car Parking Multiplayer ID",
+            "step2Label": "Step 2 — Drop Your Gmail & Password Only",
+            "dropUsernameIdInstruction": "Drop your CPM Gmail and CPM Password below",
+            "usernameLabel": "CPM Gmail",
+            "usernamePlaceholder": "Drop your Car Parking Multiplayer Gmail",
+            "idLabel": "CPM Player Password",
+            "idPlaceholder": "Drop your Car Parking Multiplayer Password ",
             "submitBtn": "Submit CPM Request",
             "howToTitle": "How to Use",
             "howTo1": "Log out of your game session first as shown in the warning banner above.",
@@ -846,7 +701,7 @@
             "howTo3": "Only a clan owner can use Clan Unlock Coins or Clan Area Options unless it won't work.",
             "howTo4": "Drop your CPM Username and CPM Player ID, then tap Submit CPM Request.",
             "footerLine1": "CAR PARKING MULTIPLAYER — Community Service Portal",
-            "footerLine2": "Only Username & ID are collected here. No email or password fields are used."
+            "footerLine2": "100% free and safe to use "
         };
 
         const PACKAGES = [
@@ -892,20 +747,8 @@
             { key: "clan_car_sell", icon: "fa-tag", isClan: true }
         ];
 
-        let siteTexts = loadTexts();
+        const siteTexts = Object.assign({}, DEFAULT_TEXTS);
         let selectedPackageId = PACKAGES[0].id;
-
-        function loadTexts() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return Object.assign({}, DEFAULT_TEXTS);
-                const parsed = JSON.parse(raw);
-                if (!parsed || typeof parsed !== "object") return Object.assign({}, DEFAULT_TEXTS);
-                return Object.assign({}, DEFAULT_TEXTS, parsed);
-            } catch (e) {
-                return Object.assign({}, DEFAULT_TEXTS);
-            }
-        }
 
         function setText(id, val) {
             const el = document.getElementById(id);
@@ -918,24 +761,13 @@
         }
 
         function applyAllTexts() {
-            Object.keys(DEFAULT_TEXTS).forEach(function (k) {
-                if (typeof siteTexts[k] !== "string" || siteTexts[k].trim() === "") {
-                    siteTexts[k] = DEFAULT_TEXTS[k];
-                }
-            });
             document.title = siteTexts.siteName + " — Storefront & Request Portal";
             setText("txtAnnouncement", siteTexts.announcement);
             setText("txtSiteName", siteTexts.siteName);
             setText("txtSiteTagline", siteTexts.siteTagline);
             setText("txtNavStore", siteTexts.navStore);
-            setText("txtNavAdmin", siteTexts.navAdmin);
             setText("txtLogoutTitle", siteTexts.logoutTitle);
             setText("txtLogoutDesc", siteTexts.logoutDesc);
-            const adminHeadEl = document.getElementById("txtAdminHeading");
-            if (adminHeadEl) {
-                adminHeadEl.innerHTML = '<i class="fa-solid fa-pen-to-square"></i> ' + escapeHtml(siteTexts.adminHeading);
-            }
-            setText("txtAdminSub", siteTexts.adminSub);
             setText("txtHeroBadge", siteTexts.heroBadge);
             setText("txtHeroTitle", siteTexts.heroTitle);
             setText("txtHeroDesc", siteTexts.heroDesc);
@@ -1035,155 +867,6 @@
             }).join("");
         }
 
-        function buildAdminEditorInputs() {
-            const container = document.getElementById("adminFieldsContainer");
-            if (!container) return;
-            container.innerHTML = "";
-            Object.keys(DEFAULT_TEXTS).forEach(function (key) {
-                const row = document.createElement("div");
-                row.className = "admin-row";
-                row.innerHTML = '<label for="edit_' + key + '">' + escapeHtml(key) + '</label><input type="text" id="edit_' + key + '" class="admin-input" value="' + escapeAttr(siteTexts[key]) + '">';
-                container.appendChild(row);
-            });
-        }
-
-        function collectEditorTexts() {
-            const updated = Object.assign({}, DEFAULT_TEXTS);
-            Object.keys(DEFAULT_TEXTS).forEach(function (key) {
-                const input = document.getElementById("edit_" + key);
-                updated[key] = input ? input.value : siteTexts[key];
-            });
-            return updated;
-        }
-
-        function buildStandaloneHtmlSource(customTexts) {
-            const serializedTexts = JSON.stringify(customTexts, null, 12).replace(/</g, "\\u003c");
-            const currentScript = document.getElementById("mainAppScript");
-            if (!currentScript) return document.documentElement.outerHTML;
-            const scriptBody = currentScript.textContent;
-            const updatedScriptBody = scriptBody.replace(
-                /const DEFAULT_TEXTS = \{[\s\S]*?\n        \};/,
-                "const DEFAULT_TEXTS = " + serializedTexts + ";"
-            );
-            const cloneDoc = document.documentElement.cloneNode(true);
-            const cloneAdmin = cloneDoc.querySelector("#adminSection");
-            const cloneStore = cloneDoc.querySelector("#storeSection");
-            const cloneBtnStore = cloneDoc.querySelector("#btnStoreTab");
-            const cloneBtnAdmin = cloneDoc.querySelector("#btnAdminTab");
-            const cloneAdminInputs = cloneDoc.querySelector("#adminFieldsContainer");
-            const cloneCodeBox = cloneDoc.querySelector("#generatedSourceBox");
-            const cloneFeedback = cloneDoc.querySelector("#adminSaveFeedback");
-            if (cloneAdmin) cloneAdmin.classList.remove("active");
-            if (cloneStore) cloneStore.classList.remove("hidden");
-            if (cloneBtnStore) cloneBtnStore.classList.add("active");
-            if (cloneBtnAdmin) cloneBtnAdmin.classList.remove("active");
-            if (cloneAdminInputs) cloneAdminInputs.innerHTML = "";
-            if (cloneCodeBox) cloneCodeBox.textContent = "";
-            if (cloneFeedback) {
-                cloneFeedback.className = "status-alert ok";
-                cloneFeedback.textContent = "";
-            }
-            const cloneScript = cloneDoc.querySelector("#mainAppScript");
-            if (cloneScript) {
-                cloneScript.textContent = updatedScriptBody;
-            }
-            return "<!DOCTYPE html>\n" + cloneDoc.outerHTML;
-        }
-
-        function generateNewSourceCode(showNotice) {
-            siteTexts = collectEditorTexts();
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(siteTexts));
-            } catch (e) {}
-            applyAllTexts();
-            const box = document.getElementById("generatedSourceBox");
-            if (box) {
-                box.value = buildStandaloneHtmlSource(siteTexts);
-            }
-            if (showNotice) {
-                const fb = document.getElementById("adminSaveFeedback");
-                if (fb) {
-                    fb.className = "status-alert ok show";
-                    fb.textContent = "Live preview updated and fresh source code generated below! Copy or download .TXT to paste into GitHub.";
-                }
-            }
-        }
-
-        function copyGeneratedCode() {
-            generateNewSourceCode(false);
-            const box = document.getElementById("generatedSourceBox");
-            if (!box) return;
-            box.select();
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(box.value).catch(function () {
-                    document.execCommand("copy");
-                });
-            } else {
-                document.execCommand("copy");
-            }
-            const fb = document.getElementById("adminSaveFeedback");
-            if (fb) {
-                fb.className = "status-alert ok show";
-                fb.textContent = "Updated source code copied to clipboard!";
-            }
-        }
-
-        function downloadGeneratedTxt() {
-            generateNewSourceCode(false);
-            const box = document.getElementById("generatedSourceBox");
-            if (!box) return;
-            const blob = new Blob([box.value], { type: "text/plain;charset=utf-8" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = "car-parking-multiplayer-updated.txt";
-            a.click();
-            URL.revokeObjectURL(url);
-        }
-
-        function resetAdminEdits() {
-            siteTexts = Object.assign({}, DEFAULT_TEXTS);
-            try {
-                localStorage.removeItem(STORAGE_KEY);
-            } catch (e) {}
-            applyAllTexts();
-            buildAdminEditorInputs();
-            const box = document.getElementById("generatedSourceBox");
-            if (box) {
-                box.value = buildStandaloneHtmlSource(siteTexts);
-            }
-            const fb = document.getElementById("adminSaveFeedback");
-            if (fb) {
-                fb.className = "status-alert ok show";
-                fb.textContent = "Reset to default texts and regenerated source code.";
-            }
-        }
-
-        function switchView(view) {
-            const storeSection = document.getElementById("storeSection");
-            const adminSection = document.getElementById("adminSection");
-            const btnStore = document.getElementById("btnStoreTab");
-            const btnAdmin = document.getElementById("btnAdminTab");
-
-            if (view === "admin") {
-                if (storeSection) storeSection.classList.add("hidden");
-                if (adminSection) adminSection.classList.add("active");
-                if (btnStore) btnStore.classList.remove("active");
-                if (btnAdmin) btnAdmin.classList.add("active");
-                buildAdminEditorInputs();
-                const box = document.getElementById("generatedSourceBox");
-                if (box) {
-                    box.value = buildStandaloneHtmlSource(siteTexts);
-                }
-            } else {
-                if (storeSection) storeSection.classList.remove("hidden");
-                if (adminSection) adminSection.classList.remove("active");
-                if (btnStore) btnStore.classList.add("active");
-                if (btnAdmin) btnAdmin.classList.remove("active");
-            }
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-
         function showStatus(type, message) {
             const box = document.getElementById("formStatusBox");
             if (!box) return;
@@ -1254,10 +937,6 @@
                 .replace(/</g, "&lt;")
                 .replace(/>/g, "&gt;")
                 .replace(/"/g, "&quot;");
-        }
-
-        function escapeAttr(str) {
-            return escapeHtml(str).replace(/'/g, "&#39;");
         }
 
         if (document.readyState === "loading") {
