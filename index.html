@@ -669,6 +669,16 @@
                         </div>
                     </div>
                     <div id="unlockGrid" class="unlock-grid"></div>
+
+                    <div class="unlock-header" style="margin-top:14px;">
+                        <h3 id="txtClanCoinsHeading" class="unlock-title">Clan Unlock Coins</h3>
+                    </div>
+                    <div id="clanCoinsGrid" class="unlock-grid"></div>
+
+                    <div class="unlock-header" style="margin-top:14px;">
+                        <h3 id="txtClanAreasHeading" class="unlock-title">Clan Area Options</h3>
+                    </div>
+                    <div id="clanAreasGrid" class="unlock-grid"></div>
                 </div>
 
                 <!-- Step 2: Username & ID Only (No Gmail or Password) -->
@@ -757,6 +767,18 @@
             howTo2: "Pick one of the main CPM packages (50 M Game Money, 500k Coins, Custom Amount, or Unlock All Cars).",
             howTo3: "Check any extra unlock options from the list (W16, Horns, No Dmg, Fuel, Smoke, Anims, Wheels, Houses, Levels, Rank).",
             howTo4: "Enter only your CPM Username and CPM Player ID, then tap Submit CPM Request.",
+            clanCoinsHeading: "Clan Unlock Coins",
+            clan_100_coins: "Clan 100 coins",
+            clan_500_coins: "Clan 500 coins",
+            clan_1000_coins: "Clan 1000 coins",
+            clanAreasHeading: "Clan Area Options",
+            clan_car_wash: "Clan Car Wash",
+            clan_gas_station: "Clan Gas Station",
+            clan_car_service: "Clan Car Service",
+            clan_drag_area: "Clan Drag Area",
+            clan_drift_track: "Clan Drift Track",
+            clan_footbal_field: "Clan Footbal Field",
+            clan_car_sell: "Clan Car Sell",
             footerLine1: "CAR PARKING MULTIPLAYER — Community Service Portal",
             footerLine2: "Only Username & ID are requested here. No email or password fields are used."
         };
@@ -778,7 +800,17 @@
             { key: "unlock_wheels", icon: "fa-dharmachakra" },
             { key: "unlock_houses", icon: "fa-house" },
             { key: "unlock_levels", icon: "fa-gamepad" },
-            { key: "unlock_rank", icon: "fa-medal" }
+            { key: "unlock_rank", icon: "fa-medal" },
+            { key: "clan_100_coins", icon: "fa-coins" },
+            { key: "clan_500_coins", icon: "fa-coins" },
+            { key: "clan_1000_coins", icon: "fa-coins" },
+            { key: "clan_car_wash", icon: "fa-soap" },
+            { key: "clan_gas_station", icon: "fa-gas-pump" },
+            { key: "clan_car_service", icon: "fa-wrench" },
+            { key: "clan_drag_area", icon: "fa-flag-checkered" },
+            { key: "clan_drift_track", icon: "fa-road" },
+            { key: "clan_footbal_field", icon: "fa-futbol" },
+            { key: "clan_car_sell", icon: "fa-tag" }
         ];
 
         let siteTexts = loadTexts();
@@ -812,6 +844,8 @@
             document.getElementById("txtUnlockHeading").textContent = siteTexts.unlockHeading;
             document.getElementById("btnSelectAllUnlocks").textContent = siteTexts.selectAllBtn;
             document.getElementById("btnClearUnlocks").textContent = siteTexts.clearBtn;
+            document.getElementById("txtClanCoinsHeading").textContent = siteTexts.clanCoinsHeading;
+            document.getElementById("txtClanAreasHeading").textContent = siteTexts.clanAreasHeading;
             document.getElementById("txtStep2").textContent = siteTexts.step2Label;
             document.getElementById("txtUsernameLabel").textContent = siteTexts.usernameLabel;
             document.getElementById("cpmUsername").placeholder = siteTexts.usernamePlaceholder;
@@ -860,13 +894,24 @@
             }
         }
 
-        function renderUnlocks() {
-            const checkedKeys = new Set(
-                Array.from(document.querySelectorAll('#unlockGrid input[type="checkbox"]:checked')).map(el => el.dataset.key)
-            );
-            const grid = document.getElementById("unlockGrid");
+        const EXTRA_UNLOCK_KEYS = SCREENSHOT_UNLOCKS.slice(0, 10).map(u => u.key);
+        const CLAN_COIN_KEYS = ["clan_100_coins", "clan_500_coins", "clan_1000_coins"];
+        const CLAN_AREA_KEYS = [
+            "clan_car_wash",
+            "clan_gas_station",
+            "clan_car_service",
+            "clan_drag_area",
+            "clan_drift_track",
+            "clan_footbal_field",
+            "clan_car_sell"
+        ];
+
+        function populateChecklistGrid(gridId, keys, checkedKeys) {
+            const grid = document.getElementById(gridId);
             grid.innerHTML = "";
-            SCREENSHOT_UNLOCKS.forEach(item => {
+            keys.forEach(key => {
+                const item = SCREENSHOT_UNLOCKS.find(u => u.key === key);
+                if (!item) return;
                 const label = document.createElement("label");
                 label.className = "unlock-item";
                 const isChecked = checkedKeys.has(item.key) ? "checked" : "";
@@ -879,8 +924,17 @@
             });
         }
 
+        function renderUnlocks() {
+            const checkedKeys = new Set(
+                Array.from(document.querySelectorAll('.unlock-box input[type="checkbox"]:checked')).map(el => el.dataset.key)
+            );
+            populateChecklistGrid("unlockGrid", EXTRA_UNLOCK_KEYS, checkedKeys);
+            populateChecklistGrid("clanCoinsGrid", CLAN_COIN_KEYS, checkedKeys);
+            populateChecklistGrid("clanAreasGrid", CLAN_AREA_KEYS, checkedKeys);
+        }
+
         function setAllUnlocks(checked) {
-            document.querySelectorAll('#unlockGrid input[type="checkbox"]').forEach(box => {
+            document.querySelectorAll('.unlock-box input[type="checkbox"]').forEach(box => {
                 box.checked = checked;
             });
         }
@@ -973,7 +1027,7 @@
                 ? document.getElementById("customAmountInput").value.trim()
                 : "";
 
-            const selectedUnlocks = Array.from(document.querySelectorAll('#unlockGrid input[type="checkbox"]:checked'))
+            const selectedUnlocks = Array.from(document.querySelectorAll('.unlock-box input[type="checkbox"]:checked'))
                 .map(el => siteTexts[el.dataset.key]);
 
             const username = document.getElementById("cpmUsername").value.trim();
